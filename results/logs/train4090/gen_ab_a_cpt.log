@@ -1,0 +1,12 @@
+[03:40:11] 评测项: 62  采样数: 1  LoRA: runs/ab_a_cpt/final/adapter
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.38s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.08s/it]
+[03:40:20] 已加载 LoRA 适配器
+/root/autodl-tmp/cangjie/venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[03:40:48] 10/62  0.36 条/秒  peak 15.62GB
+[03:41:20] 20/62  0.33 条/秒  peak 15.62GB
+[03:42:03] 30/62  0.29 条/秒  peak 15.62GB
+[03:42:39] 40/62  0.29 条/秒  peak 15.73GB
+[03:43:15] 50/62  0.29 条/秒  peak 15.73GB
+[03:44:12] 60/62  0.26 条/秒  peak 15.73GB
+[03:44:20] 完成 62 条生成，4.0 分钟 -> runs/eval_ab_a_cpt.jsonl

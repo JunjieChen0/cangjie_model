@@ -1,0 +1,19 @@
+# 上游仓库浅克隆（132MB，用 scripts/clone_corpus.sh 复现）
+corpus/raw/
+
+# Kaggle 数据包成品，由 scripts/build_kaggle_dataset.py 从 kaggle_dataset/ 重新打包
+cangjie-corpus.zip
+
+# LoRA 适配器与中间 checkpoint：单个 adapter_model.safetensors 为 161MB，
+# 超过 GitHub 100MB 单文件上限。已另存于腾讯云 /home/ubuntu/cangjie-archive/runs
+runs/
+
+# 从租用 GPU 传输时的暂存目录
+_from4090/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 传输日志
+_pull_runs.log

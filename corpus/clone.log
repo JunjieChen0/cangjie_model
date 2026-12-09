@@ -1,0 +1,28 @@
+START cangjie_docs
+Cloning into 'D:/cangjie_model/corpus/raw/cangjie_docs'...
+DONE  cangjie_docs  6MB  2s
+START cangjie_runtime
+Cloning into 'D:/cangjie_model/corpus/raw/cangjie_runtime'...
+Updating files:  60% (1119/1844)Updating files:  61% (1125/1844)Updating files:  62% (1144/1844)Updating files:  63% (1162/1844)Updating files:  64% (1181/1844)Updating files:  65% (1199/1844)Updating files:  66% (1218/1844)Updating files:  67% (1236/1844)Updating files:  68% (1254/1844)Updating files:  69% (1273/1844)Updating files:  70% (1291/1844)Updating files:  71% (1310/1844)Updating files:  72% (1328/1844)Updating files:  73% (1347/1844)Updating files:  74% (1365/1844)Updating files:  75% (1383/1844)Updating files:  76% (1402/1844)Updating files:  77% (1420/1844)Updating files:  78% (1439/1844)Updating files:  79% (1457/1844)Updating files:  80% (1476/1844)Updating files:  81% (1494/1844)Updating files:  82% (1513/1844)Updating files:  83% (1531/1844)Updating files:  84% (1549/1844)Updating files:  85% (1568/1844)Updating files:  86% (1586/1844)Updating files:  87% (1605/1844)Updating files:  88% (1623/1844)Updating files:  89% (1642/1844)Updating files:  90% (1660/1844)Updating files:  91% (1679/1844)Updating files:  92% (1697/1844)Updating files:  93% (1715/1844)Updating files:  94% (1734/1844)Updating files:  95% (1752/1844)Updating files:  96% (1771/1844)Updating files:  97% (1789/1844)Updating files:  98% (1808/1844)Updating files:  99% (1826/1844)Updating files: 100% (1844/1844)Updating files: 100% (1844/1844), done.
+DONE  cangjie_runtime  31MB  4s
+START cangjie_stdx
+Cloning into 'D:/cangjie_model/corpus/raw/cangjie_stdx'...
+DONE  cangjie_stdx  16MB  3s
+START CangjieCorpus
+Cloning into 'D:/cangjie_model/corpus/raw/CangjieCorpus'...
+Updating files:  80% (1033/1278)Updating files:  81% (1036/1278)Updating files:  82% (1048/1278)Updating files:  83% (1061/1278)Updating files:  84% (1074/1278)Updating files:  85% (1087/1278)Updating files:  86% (1100/1278)Updating files:  87% (1112/1278)Updating files:  88% (1125/1278)Updating files:  89% (1138/1278)Updating files:  90% (1151/1278)Updating files:  91% (1163/1278)Updating files:  92% (1176/1278)Updating files:  93% (1189/1278)Updating files:  94% (1202/1278)Updating files:  95% (1215/1278)Updating files:  96% (1227/1278)Updating files:  97% (1240/1278)Updating files:  98% (1253/1278)Updating files:  99% (1266/1278)Updating files: 100% (1278/1278)Updating files: 100% (1278/1278), done.
+DONE  CangjieCorpus  32MB  4s
+START tree-sitter-cangjie
+Cloning into 'D:/cangjie_model/corpus/raw/tree-sitter-cangjie'...
+DONE  tree-sitter-cangjie  6MB  2s
+START cangjie_compiler
+Cloning into 'D:/cangjie_model/corpus/raw/cangjie_compiler'...
+Updating files:  70% (1058/1510)Updating files:  71% (1073/1510)Updating files:  72% (1088/1510)Updating files:  73% (1103/1510)Updating files:  74% (1118/1510)Updating files:  75% (1133/1510)Updating files:  76% (1148/1510)Updating files:  77% (1163/1510)Updating files:  78% (1178/1510)Updating files:  79% (1193/1510)Updating files:  80% (1208/1510)Updating files:  81% (1224/1510)Updating files:  82% (1239/1510)Updating files:  83% (1254/1510)Updating files:  84% (1269/1510)Updating files:  85% (1284/1510)Updating files:  86% (1299/1510)Updating files:  87% (1314/1510)Updating files:  88% (1329/1510)Updating files:  89% (1344/1510)Updating files:  90% (1359/1510)Updating files:  91% (1375/1510)Updating files:  92% (1390/1510)Updating files:  93% (1405/1510)Updating files:  94% (1420/1510)Updating files:  95% (1435/1510)Updating files:  96% (1450/1510)Updating files:  97% (1465/1510)Updating files:  98% (1480/1510)Updating files:  99% (1495/1510)Updating files: 100% (1510/1510)Updating files: 100% (1510/1510), done.
+DONE  cangjie_compiler  34MB  4s
+START waylau-book
+Cloning into 'D:/cangjie_model/corpus/raw/waylau-book'...
+DONE  waylau-book  5MB  4s
+START cangjie-skills
+Cloning into 'D:/cangjie_model/corpus/raw/cangjie-skills'...
+DONE  cangjie-skills  6MB  5s
+ALL_CLONES_FINISHED

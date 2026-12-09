@@ -1,0 +1,103 @@
+[17:12:41] 原始样本数: 2092
+Token indices sequence length is longer than the specified maximum sequence length for this model (34384 > 32768). Running this sequence through the model will result in indexing errors
+[17:13:02] 有效样本: 8378  被截断: 0
+[17:13:02] 加载基座 /root/autodl-tmp/cangjie/models/qwen25-coder-7b (bf16, 免量化)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.41s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.31s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.12s/it]
+[17:13:09] 可训练参数(fp32): 40,370,176
+[17:13:09] 每 epoch 1048 步，总步数 2096，warmup 104
+[17:13:09] 显存基线: 15.46 GB
+[17:14:55] step 25/2096 loss 1.0365 lr 2.40e-05 tok/s 1,761 peak 21.45GB
+[17:16:43] step 50/2096 loss 1.0449 lr 4.81e-05 tok/s 1,737 peak 21.45GB
+[17:18:32] step 75/2096 loss 0.8930 lr 7.21e-05 tok/s 1,741 peak 21.45GB
+[17:20:20] step 100/2096 loss 0.7862 lr 9.62e-05 tok/s 1,725 peak 21.45GB
+[17:22:06] step 125/2096 loss 0.7430 lr 1.00e-04 tok/s 1,717 peak 21.45GB
+[17:23:55] step 150/2096 loss 0.7711 lr 9.99e-05 tok/s 1,717 peak 21.45GB
+[17:25:43] step 175/2096 loss 0.6959 lr 9.97e-05 tok/s 1,719 peak 21.45GB
+[17:27:31] step 200/2096 loss 0.7240 lr 9.94e-05 tok/s 1,715 peak 21.45GB
+[17:27:32] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-200
+[17:29:20] step 225/2096 loss 0.6902 lr 9.91e-05 tok/s 1,710 peak 21.45GB
+[17:31:08] step 250/2096 loss 0.6530 lr 9.87e-05 tok/s 1,710 peak 21.45GB
+[17:32:57] step 275/2096 loss 0.6547 lr 9.82e-05 tok/s 1,708 peak 21.45GB
+[17:34:43] step 300/2096 loss 0.7142 lr 9.77e-05 tok/s 1,708 peak 21.45GB
+[17:36:33] step 325/2096 loss 0.7538 lr 9.70e-05 tok/s 1,698 peak 21.45GB
+[17:38:20] step 350/2096 loss 0.7147 lr 9.63e-05 tok/s 1,700 peak 21.45GB
+[17:40:07] step 375/2096 loss 0.6502 lr 9.55e-05 tok/s 1,701 peak 21.45GB
+[17:41:54] step 400/2096 loss 0.6916 lr 9.47e-05 tok/s 1,699 peak 21.45GB
+[17:41:55] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-400
+[17:43:42] step 425/2096 loss 0.6596 lr 9.38e-05 tok/s 1,697 peak 21.45GB
+[17:45:31] step 450/2096 loss 0.6721 lr 9.28e-05 tok/s 1,698 peak 21.45GB
+[17:47:16] step 475/2096 loss 0.7404 lr 9.17e-05 tok/s 1,697 peak 21.45GB
+[17:49:04] step 500/2096 loss 0.6958 lr 9.06e-05 tok/s 1,698 peak 21.45GB
+[17:50:53] step 525/2096 loss 0.6941 lr 8.94e-05 tok/s 1,697 peak 21.45GB
+[17:52:41] step 550/2096 loss 0.6517 lr 8.82e-05 tok/s 1,699 peak 21.45GB
+[17:54:30] step 575/2096 loss 0.6762 lr 8.69e-05 tok/s 1,698 peak 21.45GB
+[17:56:16] step 600/2096 loss 0.6523 lr 8.55e-05 tok/s 1,701 peak 21.45GB
+[17:56:17] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-600
+[17:58:05] step 625/2096 loss 0.6081 lr 8.41e-05 tok/s 1,701 peak 21.45GB
+[17:59:52] step 650/2096 loss 0.6512 lr 8.26e-05 tok/s 1,702 peak 21.45GB
+[18:01:39] step 675/2096 loss 0.7084 lr 8.11e-05 tok/s 1,701 peak 21.45GB
+[18:03:26] step 700/2096 loss 0.5872 lr 7.96e-05 tok/s 1,702 peak 21.45GB
+[18:05:12] step 725/2096 loss 0.5953 lr 7.79e-05 tok/s 1,701 peak 21.45GB
+[18:07:00] step 750/2096 loss 0.6543 lr 7.63e-05 tok/s 1,702 peak 21.45GB
+[18:08:47] step 775/2096 loss 0.6347 lr 7.46e-05 tok/s 1,700 peak 21.45GB
+[18:10:36] step 800/2096 loss 0.6804 lr 7.29e-05 tok/s 1,700 peak 21.45GB
+[18:10:37] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-800
+[18:12:25] step 825/2096 loss 0.6534 lr 7.11e-05 tok/s 1,698 peak 21.45GB
+[18:14:13] step 850/2096 loss 0.5887 lr 6.93e-05 tok/s 1,698 peak 21.45GB
+[18:16:00] step 875/2096 loss 0.6404 lr 6.74e-05 tok/s 1,698 peak 21.45GB
+[18:17:48] step 900/2096 loss 0.6675 lr 6.56e-05 tok/s 1,697 peak 21.45GB
+[18:19:36] step 925/2096 loss 0.6137 lr 6.37e-05 tok/s 1,698 peak 21.45GB
+[18:21:23] step 950/2096 loss 0.6003 lr 6.18e-05 tok/s 1,698 peak 21.45GB
+[18:23:11] step 975/2096 loss 0.6223 lr 5.99e-05 tok/s 1,699 peak 21.45GB
+[18:24:59] step 1000/2096 loss 0.5885 lr 5.79e-05 tok/s 1,698 peak 21.45GB
+[18:24:59] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-1000
+[18:26:47] step 1025/2096 loss 0.6059 lr 5.60e-05 tok/s 1,698 peak 21.45GB
+[18:28:34] step 1050/2096 loss 0.6072 lr 5.40e-05 tok/s 1,697 peak 21.46GB
+[18:30:22] step 1075/2096 loss 0.6034 lr 5.20e-05 tok/s 1,697 peak 21.46GB
+[18:32:11] step 1100/2096 loss 0.6161 lr 5.01e-05 tok/s 1,698 peak 21.46GB
+[18:33:59] step 1125/2096 loss 0.5934 lr 4.81e-05 tok/s 1,698 peak 21.46GB
+[18:35:45] step 1150/2096 loss 0.5454 lr 4.61e-05 tok/s 1,698 peak 21.46GB
+[18:37:31] step 1175/2096 loss 0.5575 lr 4.42e-05 tok/s 1,698 peak 21.46GB
+[18:39:19] step 1200/2096 loss 0.6008 lr 4.22e-05 tok/s 1,698 peak 21.46GB
+[18:39:20] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-1200
+[18:41:09] step 1225/2096 loss 0.5564 lr 4.03e-05 tok/s 1,698 peak 21.46GB
+[18:42:57] step 1250/2096 loss 0.4639 lr 3.84e-05 tok/s 1,699 peak 21.46GB
+[18:44:43] step 1275/2096 loss 0.5383 lr 3.65e-05 tok/s 1,699 peak 21.46GB
+[18:46:29] step 1300/2096 loss 0.5416 lr 3.46e-05 tok/s 1,699 peak 21.46GB
+[18:48:16] step 1325/2096 loss 0.5579 lr 3.27e-05 tok/s 1,699 peak 21.46GB
+[18:50:03] step 1350/2096 loss 0.5571 lr 3.09e-05 tok/s 1,699 peak 21.46GB
+[18:51:50] step 1375/2096 loss 0.5089 lr 2.91e-05 tok/s 1,699 peak 21.46GB
+[18:53:38] step 1400/2096 loss 0.5765 lr 2.73e-05 tok/s 1,699 peak 21.46GB
+[18:53:39] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-1400
+[18:55:25] step 1425/2096 loss 0.5451 lr 2.55e-05 tok/s 1,698 peak 21.46GB
+[18:57:12] step 1450/2096 loss 0.5230 lr 2.38e-05 tok/s 1,698 peak 21.46GB
+[18:59:00] step 1475/2096 loss 0.5908 lr 2.22e-05 tok/s 1,699 peak 21.46GB
+[19:00:48] step 1500/2096 loss 0.5592 lr 2.06e-05 tok/s 1,699 peak 21.46GB
+[19:02:36] step 1525/2096 loss 0.6227 lr 1.90e-05 tok/s 1,698 peak 21.46GB
+[19:04:24] step 1550/2096 loss 0.5768 lr 1.75e-05 tok/s 1,698 peak 21.46GB
+[19:06:10] step 1575/2096 loss 0.5218 lr 1.60e-05 tok/s 1,698 peak 21.46GB
+[19:07:59] step 1600/2096 loss 0.5263 lr 1.46e-05 tok/s 1,699 peak 21.46GB
+[19:08:00] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-1600
+[19:09:47] step 1625/2096 loss 0.5786 lr 1.32e-05 tok/s 1,698 peak 21.46GB
+[19:11:33] step 1650/2096 loss 0.5356 lr 1.19e-05 tok/s 1,698 peak 21.46GB
+[19:13:21] step 1675/2096 loss 0.5925 lr 1.07e-05 tok/s 1,697 peak 21.46GB
+[19:15:09] step 1700/2096 loss 0.5766 lr 9.48e-06 tok/s 1,697 peak 21.46GB
+[19:16:56] step 1725/2096 loss 0.5055 lr 8.36e-06 tok/s 1,698 peak 21.46GB
+[19:18:43] step 1750/2096 loss 0.5332 lr 7.30e-06 tok/s 1,698 peak 21.47GB
+[19:20:31] step 1775/2096 loss 0.5200 lr 6.31e-06 tok/s 1,699 peak 21.47GB
+[19:22:20] step 1800/2096 loss 0.5556 lr 5.39e-06 tok/s 1,699 peak 21.47GB
+[19:22:20] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-1800
+[19:24:09] step 1825/2096 loss 0.4650 lr 4.53e-06 tok/s 1,699 peak 21.47GB
+[19:25:56] step 1850/2096 loss 0.5338 lr 3.75e-06 tok/s 1,698 peak 21.47GB
+[19:27:44] step 1875/2096 loss 0.5764 lr 3.03e-06 tok/s 1,699 peak 21.47GB
+[19:29:32] step 1900/2096 loss 0.5549 lr 2.39e-06 tok/s 1,698 peak 21.47GB
+[19:31:20] step 1925/2096 loss 0.5717 lr 1.83e-06 tok/s 1,699 peak 21.47GB
+[19:33:07] step 1950/2096 loss 0.5543 lr 1.34e-06 tok/s 1,699 peak 21.47GB
+[19:34:56] step 1975/2096 loss 0.5427 lr 9.23e-07 tok/s 1,699 peak 21.47GB
+[19:36:41] step 2000/2096 loss 0.5603 lr 5.84e-07 tok/s 1,699 peak 21.47GB
+[19:36:42] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/ckpt-2000
+[19:38:30] step 2025/2096 loss 0.5109 lr 3.22e-07 tok/s 1,699 peak 21.47GB
+[19:40:17] step 2050/2096 loss 0.5549 lr 1.37e-07 tok/s 1,700 peak 21.47GB
+[19:42:04] step 2075/2096 loss 0.5535 lr 3.01e-08 tok/s 1,699 peak 21.47GB
+[19:43:35] checkpoint 已存: /root/autodl-tmp/cangjie/runs/cpt/final
+[19:43:35] 训练完成：2096 步，150.4 分钟，平均 1,699 tok/s，峰值显存 21.47 GB

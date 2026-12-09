@@ -1,0 +1,65 @@
++ cd /root/autodl-tmp/cangjie
++ source venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV=/root/autodl-tmp/cangjie/venv
+++ VIRTUAL_ENV=/root/autodl-tmp/cangjie/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/root/autodl-tmp/cangjie/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ M=/root/autodl-tmp/cangjie/models/qwen25-coder-7b
++ HE=data/bench/HumanEval_Cangjie.jsonl
++ CE=data/bench/ClassEval_Cangjie.jsonl
++ run base ''
++ for b in HE CE
+++ '[' HE = HE ']'
+++ echo data/bench/HumanEval_Cangjie.jsonl
++ bench=data/bench/HumanEval_Cangjie.jsonl
++ '[' -n '' ']'
++ python scripts/gen_cangjiebench.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --bench data/bench/HumanEval_Cangjie.jsonl --out runs/cjb_base_HE.jsonl
++ for b in HE CE
+++ '[' CE = HE ']'
+++ echo data/bench/ClassEval_Cangjie.jsonl
++ bench=data/bench/ClassEval_Cangjie.jsonl
++ '[' -n '' ']'
++ python scripts/gen_cangjiebench.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --bench data/bench/ClassEval_Cangjie.jsonl --out runs/cjb_base_CE.jsonl
++ echo '=== DONE base ==='
+=== DONE base ===
++ run cpt runs/cpt/final/adapter
++ for b in HE CE
+++ '[' HE = HE ']'
+++ echo data/bench/HumanEval_Cangjie.jsonl
++ bench=data/bench/HumanEval_Cangjie.jsonl
++ '[' -n runs/cpt/final/adapter ']'
++ python scripts/gen_cangjiebench.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --adapter runs/cpt/final/adapter --bench data/bench/HumanEval_Cangjie.jsonl --out runs/cjb_cpt_HE.jsonl
++ for b in HE CE
+++ '[' CE = HE ']'
+++ echo data/bench/ClassEval_Cangjie.jsonl
++ bench=data/bench/ClassEval_Cangjie.jsonl
++ '[' -n runs/cpt/final/adapter ']'
++ python scripts/gen_cangjiebench.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --adapter runs/cpt/final/adapter --bench data/bench/ClassEval_Cangjie.jsonl --out runs/cjb_cpt_CE.jsonl
++ echo '=== DONE cpt ==='
+=== DONE cpt ===
++ run sftold runs/sft_old/final/adapter
++ for b in HE CE
+++ '[' HE = HE ']'
+++ echo data/bench/HumanEval_Cangjie.jsonl
++ bench=data/bench/HumanEval_Cangjie.jsonl
++ '[' -n runs/sft_old/final/adapter ']'
++ python scripts/gen_cangjiebench.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --adapter runs/sft_old/final/adapter --bench data/bench/HumanEval_Cangjie.jsonl --out runs/cjb_sftold_HE.jsonl

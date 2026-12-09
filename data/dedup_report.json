@@ -1,0 +1,62 @@
+{
+  "tot_files": 3397,
+  "uniq_files": 3362,
+  "tot_tokens_est": 13012626,
+  "uniq_tokens_est": 12994840,
+  "dup_groups": 32,
+  "per_repo": {
+    "cangjie-skills": {
+      "files": 43,
+      "tokens": 60238,
+      "unique_files": 39,
+      "unique_tokens": 58094
+    },
+    "cangjie_compiler": {
+      "files": 88,
+      "tokens": 38175,
+      "unique_files": 86,
+      "unique_tokens": 37536
+    },
+    "cangjie_docs": {
+      "files": 316,
+      "tokens": 972775,
+      "unique_files": 299,
+      "unique_tokens": 963879
+    },
+    "cangjie_runtime": {
+      "files": 1049,
+      "tokens": 5036188,
+      "unique_files": 1044,
+      "unique_tokens": 5033689
+    },
+    "cangjie_stdx": {
+      "files": 693,
+      "tokens": 2879093,
+      "unique_files": 686,
+      "unique_tokens": 2875485
+    },
+    "CangjieCorpus": {
+      "files": 1144,
+      "tokens": 4005024,
+      "unique_files": 1144,
+      "unique_tokens": 4005024
+    },
+    "tree-sitter-cangjie": {
+      "files": 2,
+      "tokens": 2123,
+      "unique_files": 2,
+      "unique_tokens": 2123
+    },
+    "waylau-book": {
+      "files": 62,
+      "tokens": 19010,
+      "unique_files": 62,
+      "unique_tokens": 19010
+    }
+  },
+  "pair_overlap": {
+    "CangjieCorpus|cangjie_docs": 17,
+    "CangjieCorpus|cangjie_runtime": 5,
+    "CangjieCorpus|cangjie_stdx": 7
+  }
+}

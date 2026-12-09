@@ -1,0 +1,149 @@
++ cd /root/autodl-tmp/cangjie
++ source venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV=/root/autodl-tmp/cangjie/venv
+++ VIRTUAL_ENV=/root/autodl-tmp/cangjie/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/root/autodl-tmp/cangjie/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ M=/root/autodl-tmp/cangjie/models/qwen25-coder-7b
++ B=data/benchmark/cangjie_eval_verified.jsonl
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ sleep 20
++ pgrep -f 'train.py.*sft_old'
++ echo '=== [1] base+SFT 训练结束 ==='
+=== [1] base+SFT 训练结束 ===
++ python scripts/generate.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --adapter runs/sft_old/final/adapter --bench data/benchmark/cangjie_eval_verified.jsonl --out runs/eval_sftold.jsonl
++ echo '=== [2] base+SFT 生成完成 ==='
+=== [2] base+SFT 生成完成 ===
++ python scripts/train.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --data-dir /root/autodl-tmp/cangjie/data/sft_old --mode sft --epochs 3 --max-len 1024 --batch-size 2 --grad-accum 4 --lr 2e-4 --save-every 200 --log-every 25 --init-adapter runs/cpt/final --out-dir /root/autodl-tmp/cangjie/runs/sftold_cpt
++ echo '=== [3] CPT+SFT 训练结束 ==='
+=== [3] CPT+SFT 训练结束 ===
++ python scripts/generate.py --model-path /root/autodl-tmp/cangjie/models/qwen25-coder-7b --adapter runs/sftold_cpt/final/adapter --bench data/benchmark/cangjie_eval_verified.jsonl --out runs/eval_sftold_cpt.jsonl
++ echo '=== CHAIN_DONE ==='
+=== CHAIN_DONE ===

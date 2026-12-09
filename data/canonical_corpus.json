@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "label": "stdlib .cj 源码",
+      "repo": "cangjie_runtime",
+      "kind": "code",
+      "files": 502,
+      "code_lines": 139450,
+      "tokens_est": 1431878,
+      "cj_blocks": 0,
+      "block_tokens_est": 0
+    },
+    {
+      "label": "stdx .cj 源码",
+      "repo": "cangjie_stdx",
+      "kind": "code",
+      "files": 357,
+      "code_lines": 121879,
+      "tokens_est": 1440255,
+      "cj_blocks": 0,
+      "block_tokens_est": 0
+    },
+    {
+      "label": "编译器单测 .cj",
+      "repo": "cangjie_compiler",
+      "kind": "code",
+      "files": 74,
+      "code_lines": 1881,
+      "tokens_est": 15049,
+      "cj_blocks": 0,
+      "block_tokens_est": 0
+    },
+    {
+      "label": "cangjie-skills .cj",
+      "repo": "cangjie-skills",
+      "kind": "code",
+      "files": 1,
+      "code_lines": 185,
+      "tokens_est": 1422,
+      "cj_blocks": 0,
+      "block_tokens_est": 0
+    },
+    {
+      "label": "语言开发指南(中)",
+      "repo": "cangjie_docs",
+      "kind": "doc",
+      "files": 117,
+      "code_lines": 0,
+      "tokens_est": 308152,
+      "cj_blocks": 836,
+      "block_tokens_est": 59042
+    },
+    {
+      "label": "工具文档(中)",
+      "repo": "cangjie_docs",
+      "kind": "doc",
+      "files": 19,
+      "code_lines": 0,
+      "tokens_est": 142416,
+      "cj_blocks": 107,
+      "block_tokens_est": 15896
+    },
+    {
+      "label": "标准库 API 文档(中)",
+      "repo": "cangjie_runtime",
+      "kind": "doc",
+      "files": 260,
+      "code_lines": 0,
+      "tokens_est": 2030642,
+      "cj_blocks": 13160,
+      "block_tokens_est": 626525
+    },
+    {
+      "label": "stdx API 文档(中)",
+      "repo": "cangjie_stdx",
+      "kind": "doc",
+      "files": 167,
+      "code_lines": 0,
+      "tokens_est": 895495,
+      "cj_blocks": 6309,
+      "block_tokens_est": 371685
+    },
+    {
+      "label": "鸿蒙 API 文档(中)",
+      "repo": "CangjieCorpus",
+      "kind": "doc",
+      "files": 649,
+      "code_lines": 0,
+      "tokens_est": 2408505,
+      "cj_blocks": 9767,
+      "block_tokens_est": 581552
+    }
+  ],
+  "totals": {
+    "tokens": 8673814,
+    "files": 2146,
+    "code_lines": 263395,
+    "doc_block_tokens": 1654700,
+    "doc_blocks": 30179
+  }
+}

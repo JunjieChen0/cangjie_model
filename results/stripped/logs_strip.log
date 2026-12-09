@@ -1,0 +1,6 @@
+base: 164 题，剥离 main 的 2 个，Pass@1 1.2%，24s -> cjbres_stripped_base_HE.jsonl
+cpt: 164 题，剥离 main 的 0 个，Pass@1 40.2%，42s -> cjbres_stripped_cpt_HE.jsonl
+ab_a_base: 164 题，剥离 main 的 3 个，Pass@1 25.6%，59s -> cjbres_stripped_ab_a_base_HE.jsonl
+ab_b_base: 164 题，剥离 main 的 15 个，Pass@1 28.7%，38s -> cjbres_stripped_ab_b_base_HE.jsonl
+ab_a_cpt: 164 题，剥离 main 的 34 个，Pass@1 29.9%，40s -> cjbres_stripped_ab_a_cpt_HE.jsonl
+ab_b_cpt: 164 题，剥离 main 的 89 个，Pass@1 35.4%，43s -> cjbres_stripped_ab_b_cpt_HE.jsonl

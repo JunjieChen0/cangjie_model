@@ -1,0 +1,376 @@
+[
+  {
+    "repo": "cangjie-skills",
+    "license": "MIT",
+    "cj_files": 1,
+    "cj_bytes": 4979,
+    "cj_chars": 4979,
+    "cj_lines": 208,
+    "cj_code_lines": 185,
+    "doc_files": 42,
+    "doc_bytes": 196798,
+    "doc_cjk_chars": 33941,
+    "doc_ascii_chars": 87125,
+    "doc_cj_blocks": 12,
+    "doc_cj_block_lines": 148,
+    "doc_cj_block_chars": 3287,
+    "doc_untagged_blocks": 0,
+    "other_src_files": 23,
+    "other_src_bytes": 294040,
+    "cj_top_dirs": {
+      "skills": [
+        1,
+        185
+      ]
+    },
+    "doc_top_dirs": {
+      "skills": [
+        36,
+        48708,
+        12
+      ],
+      ".": [
+        3,
+        7721,
+        0
+      ],
+      "docs": [
+        2,
+        1406,
+        0
+      ],
+      "evals": [
+        1,
+        981,
+        0
+      ]
+    },
+    "cj_tokens_est": 1422,
+    "doc_prose_tokens_est": 58833,
+    "doc_cj_block_tokens_est": 939
+  },
+  {
+    "repo": "cangjie_compiler",
+    "license": "Apache-2.0",
+    "cj_files": 75,
+    "cj_bytes": 55214,
+    "cj_chars": 52673,
+    "cj_lines": 2282,
+    "cj_code_lines": 1881,
+    "doc_files": 14,
+    "doc_bytes": 81531,
+    "doc_cjk_chars": 5667,
+    "doc_ascii_chars": 61228,
+    "doc_cj_blocks": 3,
+    "doc_cj_block_lines": 23,
+    "doc_cj_block_chars": 390,
+    "doc_untagged_blocks": 0,
+    "other_src_files": 1207,
+    "other_src_bytes": 16707524,
+    "cj_top_dirs": {
+      "unittests": [
+        75,
+        1881
+      ]
+    },
+    "doc_top_dirs": {
+      "doc": [
+        3,
+        11886,
+        0
+      ],
+      ".": [
+        2,
+        7086,
+        0
+      ],
+      "src": [
+        5,
+        1601,
+        3
+      ],
+      "third_party": [
+        1,
+        1473,
+        0
+      ],
+      ".gitcode": [
+        2,
+        841,
+        0
+      ],
+      "schema": [
+        1,
+        267,
+        0
+      ]
+    },
+    "cj_tokens_est": 15049,
+    "doc_prose_tokens_est": 23160,
+    "doc_cj_block_tokens_est": 111
+  },
+  {
+    "repo": "cangjie_docs",
+    "license": "other(see LICENSE)",
+    "cj_files": 0,
+    "cj_bytes": 0,
+    "cj_chars": 0,
+    "cj_lines": 0,
+    "cj_code_lines": 0,
+    "doc_files": 316,
+    "doc_bytes": 3407782,
+    "doc_cjk_chars": 277531,
+    "doc_ascii_chars": 2433842,
+    "doc_cj_blocks": 1833,
+    "doc_cj_block_lines": 19943,
+    "doc_cj_block_chars": 528423,
+    "doc_untagged_blocks": 87,
+    "other_src_files": 0,
+    "other_src_bytes": 0,
+    "cj_top_dirs": {},
+    "doc_top_dirs": {
+      "docs": [
+        299,
+        953008,
+        1833
+      ],
+      "release-notes": [
+        11,
+        14892,
+        0
+      ],
+      ".": [
+        4,
+        4012,
+        0
+      ],
+      ".gitcode": [
+        2,
+        863,
+        0
+      ]
+    },
+    "cj_tokens_est": 0,
+    "doc_prose_tokens_est": 972914,
+    "doc_cj_block_tokens_est": 150978
+  },
+  {
+    "repo": "cangjie_runtime",
+    "license": "Apache-2.0",
+    "cj_files": 502,
+    "cj_bytes": 5165782,
+    "cj_chars": 5011575,
+    "cj_lines": 154083,
+    "cj_code_lines": 139450,
+    "doc_files": 547,
+    "doc_bytes": 12930408,
+    "doc_cjk_chars": 629745,
+    "doc_ascii_chars": 10412523,
+    "doc_cj_blocks": 22277,
+    "doc_cj_block_lines": 108734,
+    "doc_cj_block_chars": 3330262,
+    "doc_untagged_blocks": 1013,
+    "other_src_files": 494,
+    "other_src_bytes": 3893640,
+    "cj_top_dirs": {
+      "stdlib": [
+        502,
+        139450
+      ]
+    },
+    "doc_top_dirs": {
+      "stdlib": [
+        539,
+        3594104,
+        22277
+      ],
+      ".": [
+        3,
+        7783,
+        0
+      ],
+      "runtime": [
+        3,
+        1939,
+        0
+      ],
+      ".gitcode": [
+        2,
+        689,
+        0
+      ]
+    },
+    "cj_tokens_est": 1431878,
+    "doc_prose_tokens_est": 3604751,
+    "doc_cj_block_tokens_est": 951503
+  },
+  {
+    "repo": "cangjie_stdx",
+    "license": "Apache-2.0",
+    "cj_files": 358,
+    "cj_bytes": 5186228,
+    "cj_chars": 5049627,
+    "cj_lines": 134805,
+    "cj_code_lines": 122111,
+    "doc_files": 335,
+    "doc_bytes": 5168271,
+    "doc_cjk_chars": 252153,
+    "doc_ascii_chars": 4145713,
+    "doc_cj_blocks": 10164,
+    "doc_cj_block_lines": 53061,
+    "doc_cj_block_chars": 1833015,
+    "doc_untagged_blocks": 4,
+    "other_src_files": 54,
+    "other_src_bytes": 606310,
+    "cj_top_dirs": {
+      "src": [
+        357,
+        121879
+      ],
+      ".": [
+        1,
+        232
+      ]
+    },
+    "doc_top_dirs": {
+      "doc": [
+        331,
+        1424238,
+        10162
+      ],
+      ".": [
+        2,
+        11546,
+        2
+      ],
+      ".gitcode": [
+        2,
+        714,
+        0
+      ]
+    },
+    "cj_tokens_est": 1442750,
+    "doc_prose_tokens_est": 1436642,
+    "doc_cj_block_tokens_est": 523718
+  },
+  {
+    "repo": "CangjieCorpus",
+    "license": "other(see LICENSE)",
+    "cj_files": 0,
+    "cj_bytes": 0,
+    "cj_chars": 0,
+    "cj_lines": 0,
+    "cj_code_lines": 0,
+    "doc_files": 1144,
+    "doc_bytes": 14145613,
+    "doc_cjk_chars": 1432948,
+    "doc_ascii_chars": 9003956,
+    "doc_cj_blocks": 19321,
+    "doc_cj_block_lines": 86660,
+    "doc_cj_block_chars": 2934123,
+    "doc_untagged_blocks": 110,
+    "other_src_files": 0,
+    "other_src_bytes": 0,
+    "cj_top_dirs": {},
+    "doc_top_dirs": {
+      "ohos": [
+        649,
+        2408229,
+        9767
+      ],
+      "libs": [
+        361,
+        1324322,
+        8899
+      ],
+      "manual": [
+        105,
+        193080,
+        622
+      ],
+      "tools": [
+        16,
+        67506,
+        33
+      ],
+      "extra": [
+        12,
+        10898,
+        0
+      ],
+      ".": [
+        1,
+        989,
+        0
+      ]
+    },
+    "cj_tokens_est": 0,
+    "doc_prose_tokens_est": 4005506,
+    "doc_cj_block_tokens_est": 838320
+  },
+  {
+    "repo": "tree-sitter-cangjie",
+    "license": "other(see LICENSE)",
+    "cj_files": 0,
+    "cj_bytes": 0,
+    "cj_chars": 0,
+    "cj_lines": 0,
+    "cj_code_lines": 0,
+    "doc_files": 2,
+    "doc_bytes": 7836,
+    "doc_cjk_chars": 737,
+    "doc_ascii_chars": 4855,
+    "doc_cj_blocks": 0,
+    "doc_cj_block_lines": 0,
+    "doc_cj_block_chars": 0,
+    "doc_untagged_blocks": 5,
+    "other_src_files": 25,
+    "other_src_bytes": 5025279,
+    "cj_top_dirs": {},
+    "doc_top_dirs": {
+      ".": [
+        2,
+        2123,
+        0
+      ]
+    },
+    "cj_tokens_est": 0,
+    "doc_prose_tokens_est": 2124,
+    "doc_cj_block_tokens_est": 0
+  },
+  {
+    "repo": "waylau-book",
+    "license": "none-found",
+    "cj_files": 61,
+    "cj_bytes": 64949,
+    "cj_chars": 56568,
+    "cj_lines": 2529,
+    "cj_code_lines": 2018,
+    "doc_files": 1,
+    "doc_bytes": 9981,
+    "doc_cjk_chars": 990,
+    "doc_ascii_chars": 6601,
+    "doc_cj_blocks": 0,
+    "doc_cj_block_lines": 0,
+    "doc_cj_block_chars": 0,
+    "doc_untagged_blocks": 0,
+    "other_src_files": 2,
+    "other_src_bytes": 486,
+    "cj_top_dirs": {
+      "samples": [
+        61,
+        2018
+      ]
+    },
+    "doc_top_dirs": {
+      ".": [
+        1,
+        2876,
+        0
+      ]
+    },
+    "cj_tokens_est": 16162,
+    "doc_prose_tokens_est": 2876,
+    "doc_cj_block_tokens_est": 0
+  }
+]
