@@ -1,17 +1,0 @@
-[16:34:38] 原始样本数: 134
-[16:34:39] 有效样本: 132  被截断: 5
-[16:34:39] 加载基座 /root/autodl-tmp/cangjie/models/qwen25-coder-7b (bf16, 免量化)
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.43s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.32s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.12s/it]
-[16:34:47] 可训练参数(fp32): 40,370,176
-[16:34:47] 每 epoch 17 步，总步数 60，warmup 3
-[16:34:47] 显存基线: 15.46 GB
-[16:35:09] step 10/60 loss 1.1041 lr 1.95e-04 tok/s 1,455 peak 21.33GB
-[16:35:29] step 20/60 loss 0.8462 lr 1.64e-04 tok/s 1,479 peak 21.33GB
-[16:35:51] step 30/60 loss 0.7066 lr 1.14e-04 tok/s 1,463 peak 21.33GB
-[16:35:52] checkpoint 已存: /root/autodl-tmp/cangjie/runs/smoke/ckpt-30
-[16:36:13] step 40/60 loss 0.5357 lr 5.98e-05 tok/s 1,432 peak 21.33GB
-[16:36:35] step 50/60 loss 0.4880 lr 1.78e-05 tok/s 1,444 peak 21.33GB
-[16:36:57] step 60/60 loss 0.4320 lr 1.52e-07 tok/s 1,449 peak 21.33GB
-[16:36:57] checkpoint 已存: /root/autodl-tmp/cangjie/runs/smoke/ckpt-60
-[16:36:58] checkpoint 已存: /root/autodl-tmp/cangjie/runs/smoke/final
-[16:36:58] 训练完成：60 步，2.2 分钟，平均 1,432 tok/s，峰值显存 21.33 GB
