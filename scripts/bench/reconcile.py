@@ -2,9 +2,8 @@
 """统一评分口径与敏感性分析（不重新生成，只读已存档的逐题记录）。
 
 1. HumanEval：同一批 164 条输出按两种口径复评——原样 vs 剥离模型额外生成的顶层 main()。
-   报告各条件的通过数、A/B 配对差值与 95% 区间（配对 bootstrap）、McNemar p。
-2. ClassEval：保留 84 题结果，另剔除参考解自检失败的两题（id=12、id=35）重算，
-   检查结论是否依赖这两题。
+   分种子报告 A/B 配对差值；合并两种子时按题聚类重抽样（每题同时取两个种子的结果）。
+2. ClassEval：同样做原样/剥离两口径；保留 84 题，并剔除参考解自检失败的两题（id=12、35）重算。
 
 用法（在仓库根目录）：
     python scripts/bench/reconcile.py
@@ -33,6 +32,8 @@ HE_TAGS = [
     ("CPT+A（seed7）", "s7_a_cpt"),
     ("CPT+B（seed7）", "s7_b_cpt"),
 ]
+CE_TAGS = [("基座", "base"), ("CPT", "cpt"), ("基座+A", "ab_a_base"),
+           ("基座+B", "ab_b_base"), ("CPT+A", "ab_a_cpt"), ("CPT+B", "ab_b_cpt")]
 
 
 def load(path: Path) -> dict[str, bool]:
@@ -72,8 +73,21 @@ def boot_delta(a: dict[str, bool], b: dict[str, bool],
     return d[int(0.025 * n)], d[int(0.975 * n)]
 
 
-def pair_line(label: str, proto: str, a: dict[str, bool], b: dict[str, bool],
-              n: int) -> str:
+def cluster_boot_delta(pairs: list[tuple[dict, dict]],
+                       n: int = 10000, seed: int = 2026) -> tuple[float, float]:
+    """两种子联合重抽样：一次抽题，同时带出两个种子在该题上的结果。"""
+    ids = sorted(set(pairs[0][0]) & set(pairs[0][1]) & set(pairs[1][0]) & set(pairs[1][1]))
+    rnd = random.Random(seed)
+    d = []
+    for _ in range(n):
+        s = [rnd.choice(ids) for _ in ids]
+        num = sum((b[i] - a[i]) for a, b in pairs for i in s)
+        d.append(num / (2 * len(s)))
+    d.sort()
+    return d[int(0.025 * n)], d[int(0.975 * n)]
+
+
+def pair_line(label: str, proto: str, a: dict[str, bool], b: dict[str, bool]) -> str:
     ka, kb = sum(a.values()), sum(b.values())
     n01, n10, nn, p = mcnemar(a, b)
     lo, hi = boot_delta(a, b)
@@ -93,15 +107,19 @@ def humaneval() -> None:
         lo, hi = wilson(sr, 164)
         print(f"| {label} | {kr} | {sr} | {100 * sr / 164:.1f}% [{100 * lo:.0f}–{100 * hi:.0f}] |")
 
-    print("\n## A/B 配对差值\n")
+    print("\n## A/B 配对差值（同一种子内，164 题）\n")
     print("| 种子 | 评分 | A | B | 差 | 差 95% CI | 仅A过 | 仅B过 | McNemar p |")
     print("|---|---|---|---|---|---|---|---|---|")
     for seed, a, b in (("seed42", "ab_a_cpt", "ab_b_cpt"),
                        ("seed7", "s7_a_cpt", "s7_b_cpt")):
-        print(pair_line(seed, "原样", raw[a], raw[b], 164))
-        print(pair_line(seed, "剥离", st[a], st[b], 164))
+        print(pair_line(seed, "原样", raw[a], raw[b]))
+        print(pair_line(seed, "剥离", st[a], st[b]))
 
-    print("\n## 两种子合并（328 题，剥离口径）\n")
+    print("\n## 两种子合并（328 题，剥离口径，按题聚类重抽样）\n")
+    pairs = [(st["ab_a_cpt"], st["ab_b_cpt"]), (st["s7_a_cpt"], st["s7_b_cpt"])]
+    ka = sum(sum(a.values()) for a, _ in pairs)
+    kb = sum(sum(b.values()) for _, b in pairs)
+    lo, hi = cluster_boot_delta(pairs)
     ma, mb = {}, {}
     for i, v in st["ab_a_cpt"].items():
         ma["42:" + i] = v
@@ -109,40 +127,50 @@ def humaneval() -> None:
     for i, v in st["s7_a_cpt"].items():
         ma["7:" + i] = v
         mb["7:" + i] = st["s7_b_cpt"][i]
-    ka, kb = sum(ma.values()), sum(mb.values())
     n01, n10, nn, p = mcnemar(ma, mb)
-    lo, hi = boot_delta(ma, mb)
-    print(f"A={ka}/{nn}，B={kb}/{nn}，差 {100 * (kb - ka) / nn:+.1f}pp，"
-          f"95% CI [{100 * lo:+.1f}, {100 * hi:+.1f}]，仅A过 {n01}，仅B过 {n10}，p={p:.4f}")
+    print(f"A={ka}/328，B={kb}/328，差 {100 * (kb - ka) / 328:+.1f}pp，"
+          f"95% CI [{100 * lo:+.1f}, {100 * hi:+.1f}]（每题同时取两种子），"
+          f"仅A过 {n01}，仅B过 {n10}，p={p:.4f}")
 
 
 def classeval() -> None:
     ref = load(REF_CE)
     bad = sorted(i for i, v in ref.items() if not v)
-    tags = [("基座", "base"), ("CPT", "cpt"), ("基座+A", "ab_a_base"),
-            ("基座+B", "ab_b_base"), ("CPT+A", "ab_a_cpt"), ("CPT+B", "ab_b_cpt")]
+    raw = {t: load(RAW / f"cjbres_{t}_CE.jsonl") for _, t in CE_TAGS}
+    st = {t: load(STRIP / f"cjbres_stripped_{t}_CE.jsonl") for _, t in CE_TAGS}
 
-    print("\n# ClassEval-Cangjie 82 题敏感性分析\n")
+    print("\n# ClassEval-Cangjie 两口径与 82 题敏感性\n")
     print(f"参考解自检失败：{', '.join('id=' + b for b in bad)}\n")
-    print("| 条件 | 84 题通过 | 82 题通过 |")
-    print("|---|---|---|")
-    d84, d82 = {}, {}
-    for label, t in tags:
-        r = load(RAW / f"cjbres_{t}_CE.jsonl")
-        d84[t] = r
-        d82[t] = {i: v for i, v in r.items() if i not in bad}
-        print(f"| {label} | {sum(r.values())}/84 | {sum(d82[t].values())}/82 |")
+    print("| 条件 | 原样 84 题 | 剥离 84 题 | 原样 82 题 | 剥离 82 题 |")
+    print("|---|---|---|---|---|")
+    d84r, d84s, d82r, d82s = {}, {}, {}, {}
+    for label, t in CE_TAGS:
+        d84r[t] = raw[t]
+        d84s[t] = st[t]
+        d82r[t] = {i: v for i, v in raw[t].items() if i not in bad}
+        d82s[t] = {i: v for i, v in st[t].items() if i not in bad}
+        print(f"| {label} | {sum(d84r[t].values())} | {sum(d84s[t].values())} | "
+              f"{sum(d82r[t].values())} | {sum(d82s[t].values())} |")
 
-    print("\n| 对照 | 题数 | A | B | 差 | 仅A过 | 仅B过 | McNemar p |")
-    print("|---|---|---|---|---|---|---|---|")
+    print("\n| 对照 | 题数 | 评分 | A | B | 差 | 仅A过 | 仅B过 | McNemar p |")
+    print("|---|---|---|---|---|---|---|---|---|")
     for label, a, b in (("基座", "ab_a_base", "ab_b_base"),
                         ("CPT", "ab_a_cpt", "ab_b_cpt")):
-        for name, src, n in (("84 题", d84, 84), ("82 题", d82, 82)):
-            A, B = src[a], src[b]
-            ka, kb = sum(A.values()), sum(B.values())
-            n01, n10, nn, p = mcnemar(A, B)
-            print(f"| {label} | {name} | {ka} | {kb} | {100 * (kb - ka) / nn:+.1f}pp | "
-                  f"{n01} | {n10} | {p:.4f} |")
+        for count, src in (("84 题", (d84r, d84s)), ("82 题", (d82r, d82s))):
+            for proto, data in (("原样", src[0]), ("剥离", src[1])):
+                A, B = data[a], data[b]
+                ka, kb = sum(A.values()), sum(B.values())
+                n01, n10, nn, p = mcnemar(A, B)
+                print(f"| {label} | {count} | {proto} | {ka} | {kb} | "
+                      f"{100 * (kb - ka) / nn:+.1f}pp | {n01} | {n10} | {p:.4f} |")
+
+    n_main = {}
+    for label, t in CE_TAGS:
+        gens = [json.loads(l) for l in
+                (RAW / f"cjb_{t}_CE.jsonl").open(encoding="utf-8") if l.strip()]
+        n_main[t] = sum(1 for g in gens if "main(" in (g.get("generated_code") or ""))
+    print("\n含 `main()` 的输出条数："
+          + "，".join(f"{t}={n}/84" for t, n in n_main.items()))
 
 
 def main() -> int:
