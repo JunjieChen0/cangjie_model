@@ -17,3 +17,4 @@ __pycache__/
 
 # 传输日志
 _pull_runs.log
+results/logs/train4090/download.log
