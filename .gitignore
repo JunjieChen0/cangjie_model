@@ -21,3 +21,6 @@ results/logs/train4090/download.log
 _hub_upload.log
 _ms_upload.log
 .ms_upload_cache/
+**/.ms_upload_cache
+**/.msc
+**/.mv
