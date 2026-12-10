@@ -1,0 +1,19 @@
+[02:05:55] humaneval: 164 题  LoRA: runs/sd1_a_cpt/final/adapter
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.39s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.29s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.08s/it]
+[02:06:05] 已加载 LoRA
+/root/autodl-tmp/cangjie/venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/autodl-tmp/cangjie/venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/root/autodl-tmp/cangjie/venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[02:07:23]   20/164  0.26 题/秒  peak 15.6GB
+[02:09:07]   40/164  0.22 题/秒  peak 15.6GB
+[02:10:28]   60/164  0.23 题/秒  peak 15.6GB
+[02:12:00]   80/164  0.23 题/秒  peak 15.6GB
+[02:13:39]   100/164  0.22 题/秒  peak 15.6GB
+[02:15:17]   120/164  0.22 题/秒  peak 15.6GB
+[02:16:52]   140/164  0.22 题/秒  peak 15.6GB
+[02:18:43]   160/164  0.21 题/秒  peak 15.6GB
+[02:18:58]   164/164  0.21 题/秒  peak 16.5GB
+[02:18:58] 完成 164 题，12.9 分钟 -> runs/cjb_sd1_a_cpt_orig_HE.jsonl

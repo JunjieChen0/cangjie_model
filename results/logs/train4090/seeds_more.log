@@ -1,0 +1,37 @@
+=== SEEDS_MORE START 2026-12-10 00:25:02  stages: 0 1 2  seeds: 1 2 3 ===
+torch 2.8.0+cu128 transformers 4.46.3 peft 0.13.2 NVIDIA GeForce RTX 4090
+=== 阶段 0：环境冒烟 ===
+=== [G] ab_b_cpt × orig 00:25:06 ===
+  冒烟 runs/smoke_ab_b_cpt_orig.jsonl: 20/20 条与存档逐字一致
+=== [G] s7_b_cpt × nomain 00:26:43 ===
+  冒烟 runs/smoke_s7_b_cpt_nm.jsonl: 20/20 条与存档逐字一致
+=== SMOKE_OK 00:28:09 ===
+=== 阶段 1：补齐 2×2 与参照 ===
+=== [G] ab_a_cpt × nomain 00:28:10 ===
+=== [G] ab_b_cpt × nomain 00:40:19 ===
+=== [G] s7_a_cpt × orig 00:51:45 ===
+=== [G] s7_b_cpt × orig 01:05:10 ===
+=== [G] cpt × nomain 01:17:39 ===
+=== [G] base × nomain 01:29:20 ===
+=== STAGE1_DONE 01:35:46 fail=0 ===
+=== 阶段 2：新种子 ===
+=== [T] sd1_a_cpt 01:35:46 ===
+=== [G] sd1_a_cpt × orig 02:05:53 ===
+=== [G] sd1_a_cpt × nomain 02:18:59 ===
+=== [T] sd1_b_cpt 02:30:47 ===
+=== [G] sd1_b_cpt × orig 03:00:21 ===
+=== [G] sd1_b_cpt × nomain 03:11:54 ===
+=== [T] sd2_a_cpt 03:23:46 ===
+=== [G] sd2_a_cpt × orig 03:53:53 ===
+=== [G] sd2_a_cpt × nomain 04:06:03 ===
+=== [T] sd2_b_cpt 04:18:00 ===
+=== [G] sd2_b_cpt × orig 04:47:31 ===
+=== [G] sd2_b_cpt × nomain 05:01:10 ===
+=== [T] sd3_a_cpt 05:13:59 ===
+=== [G] sd3_a_cpt × orig 05:44:04 ===
+=== [G] sd3_a_cpt × nomain 05:56:05 ===
+=== [T] sd3_b_cpt 06:07:38 ===
+=== [G] sd3_b_cpt × orig 06:37:11 ===
+=== [G] sd3_b_cpt × nomain 06:49:36 ===
+=== STAGE2_DONE 07:00:27 fail=0 ===
+=== SEEDS_MORE_DONE 2026-12-10 07:00:27  fail=0 ===

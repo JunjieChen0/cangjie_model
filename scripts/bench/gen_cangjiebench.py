@@ -30,8 +30,15 @@ PROMPT_TMPL = """下面是一段仓颉（Cangjie）代码骨架，函数体是�
 要求：
 - 输出**完整**的代码，包含所有 import 和完整的函数/类实现
 - 保持函数签名和类结构不变
-- 只输出代码，不要解释
+{extra}- 只输出代码，不要解释
 """
+
+# 两种 prompt 口径。orig 是已报告主结果所用的版本（seed42 及其余条件）；
+# nomain 额外声明测试会自带 main —— seed7 的存档输出即用此版本生成（见 SEEDS_PLAN.md）。
+PROMPT_EXTRA = {
+    "orig": "",
+    "nomain": "- **不要输出 main 函数** —— 测试代码会自己提供 main，重复定义会导致编译失败\n",
+}
 
 
 def log(msg: str) -> None:
@@ -57,6 +64,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=1024)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--prompt", choices=sorted(PROMPT_EXTRA), default="orig",
+                    help="prompt 口径：orig（主结果）或 nomain（声明不要输出 main）")
     args = ap.parse_args()
 
     rows = load_jsonl(args.bench)
@@ -90,7 +99,8 @@ def main() -> int:
     with out.open("w", encoding="utf-8") as f:
         for n, r in enumerate(rows, 1):
             text = tokenizer.apply_chat_template(
-                [{"role": "user", "content": PROMPT_TMPL.format(prompt=r["prompt"])}],
+                [{"role": "user", "content": PROMPT_TMPL.format(prompt=r["prompt"],
+                                                                   extra=PROMPT_EXTRA[args.prompt])}],
                 tokenize=False, add_generation_prompt=True,
             )
             inputs = tokenizer(text, return_tensors="pt").to(model.device)
@@ -107,6 +117,7 @@ def main() -> int:
                 "raw_output": gen,
                 "generated_code": extract_code(gen),
                 "model": args.adapter or "base",
+                "prompt_variant": args.prompt,
             }, ensure_ascii=False) + "\n")
             f.flush()
             if n % 20 == 0 or n == len(rows):

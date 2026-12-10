@@ -80,11 +80,15 @@ def compile_and_assess(program: str, workdir: Path, cjc: str, stdx_dir: str,
     src = workdir / "main.cj"
     exe = workdir / EXE
     src.write_text(program, encoding="utf-8")
-    link = f"-L{stdx_dir} " + " ".join(f"-l{l}" for l in STDX_LIBS) + " -ldl"
+    RT = "/opt/cangjie/cangjie/runtime/lib/linux_x86_64_cjnative"
+    link = (f"-L{stdx_dir}/dynamic/stdx -L{stdx_dir}/static/stdx -L{RT} -L{stdx_dir} "
+            + " ".join(f"-l{l}" for l in STDX_LIBS) + " -ldl")
     cmd = [cjc, str(src), "-o", str(exe), "--import-path", stdx_dir,
            "--link-options", link]
     import os
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(workdir)}
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(workdir),
+           "CANGJIE_HOME": "/opt/cangjie/cangjie",
+           "LD_LIBRARY_PATH": f"{stdx_dir}/dynamic/stdx:{RT}:/opt/cangjie/cangjie/lib"}
     for k in ("LD_LIBRARY_PATH", "CANGJIE_HOME", "CANGJIE_PATH"):
         if os.environ.get(k):
             env[k] = os.environ[k]

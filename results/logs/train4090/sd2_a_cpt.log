@@ -1,0 +1,45 @@
+[03:23:50] 原始样本数: 4032
+[03:23:53] 有效样本: 4032  被截断: 0
+[03:23:53] 加载基座 /root/autodl-tmp/cangjie/models/qwen25-coder-7b (bf16, 免量化)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.34s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.23s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.04s/it]
+[03:24:00] 可训练参数(fp32): 40,370,176
+[03:24:00] 每 epoch 504 步，总步数 1512，warmup 75
+[03:24:01] 从适配器初始化权重: runs/cpt/final  可训练参数 40,370,176（优化器与步数重置）
+[03:24:01] 显存基线: 15.46 GB
+[03:24:58] step 50/1512 loss 0.4414 lr 1.33e-04 tok/s 1,535 peak 19.07GB
+[03:25:58] step 100/1512 loss 0.3178 lr 2.00e-04 tok/s 1,516 peak 19.07GB
+[03:26:55] step 150/1512 loss 0.3244 lr 1.99e-04 tok/s 1,518 peak 19.12GB
+[03:27:52] step 200/1512 loss 0.2940 lr 1.96e-04 tok/s 1,525 peak 19.12GB
+[03:28:52] step 250/1512 loss 0.2585 lr 1.93e-04 tok/s 1,522 peak 19.12GB
+[03:29:50] step 300/1512 loss 0.2476 lr 1.88e-04 tok/s 1,525 peak 19.12GB
+[03:29:50] checkpoint 已存: runs/sd2_a_cpt/ckpt-300
+[03:30:50] step 350/1512 loss 0.2295 lr 1.83e-04 tok/s 1,517 peak 19.30GB
+[03:31:51] step 400/1512 loss 0.2126 lr 1.76e-04 tok/s 1,519 peak 19.39GB
+[03:32:52] step 450/1512 loss 0.2049 lr 1.68e-04 tok/s 1,516 peak 19.39GB
+[03:33:51] step 500/1512 loss 0.1897 lr 1.60e-04 tok/s 1,515 peak 19.39GB
+[03:34:52] step 550/1512 loss 0.1271 lr 1.51e-04 tok/s 1,513 peak 19.39GB
+[03:35:52] step 600/1512 loss 0.1319 lr 1.41e-04 tok/s 1,513 peak 19.39GB
+[03:35:53] checkpoint 已存: runs/sd2_a_cpt/ckpt-600
+[03:36:51] step 650/1512 loss 0.1235 lr 1.31e-04 tok/s 1,512 peak 19.39GB
+[03:37:52] step 700/1512 loss 0.1209 lr 1.21e-04 tok/s 1,512 peak 19.39GB
+[03:38:47] step 750/1512 loss 0.1161 lr 1.10e-04 tok/s 1,515 peak 19.39GB
+[03:39:48] step 800/1512 loss 0.1243 lr 9.88e-05 tok/s 1,514 peak 19.39GB
+[03:40:48] step 850/1512 loss 0.1217 lr 8.79e-05 tok/s 1,513 peak 19.39GB
+[03:41:46] step 900/1512 loss 0.1075 lr 7.71e-05 tok/s 1,513 peak 19.39GB
+[03:41:47] checkpoint 已存: runs/sd2_a_cpt/ckpt-900
+[03:42:45] step 950/1512 loss 0.1088 lr 6.67e-05 tok/s 1,513 peak 19.39GB
+[03:43:44] step 1000/1512 loss 0.1096 lr 5.66e-05 tok/s 1,513 peak 19.61GB
+[03:44:42] step 1050/1512 loss 0.0706 lr 4.70e-05 tok/s 1,513 peak 19.61GB
+[03:45:41] step 1100/1512 loss 0.0601 lr 3.81e-05 tok/s 1,513 peak 19.61GB
+[03:46:41] step 1150/1512 loss 0.0601 lr 2.99e-05 tok/s 1,513 peak 19.61GB
+[03:47:38] step 1200/1512 loss 0.0615 lr 2.25e-05 tok/s 1,513 peak 19.61GB
+[03:47:39] checkpoint 已存: runs/sd2_a_cpt/ckpt-1200
+[03:48:37] step 1250/1512 loss 0.0613 lr 1.61e-05 tok/s 1,513 peak 19.61GB
+[03:49:37] step 1300/1512 loss 0.0599 lr 1.06e-05 tok/s 1,512 peak 19.61GB
+[03:50:37] step 1350/1512 loss 0.0572 lr 6.28e-06 tok/s 1,512 peak 19.61GB
+[03:51:36] step 1400/1512 loss 0.0568 lr 3.04e-06 tok/s 1,512 peak 19.61GB
+[03:52:36] step 1450/1512 loss 0.0568 lr 9.47e-07 tok/s 1,512 peak 19.64GB
+[03:53:37] step 1500/1512 loss 0.0599 lr 4.04e-08 tok/s 1,512 peak 19.64GB
+[03:53:37] checkpoint 已存: runs/sd2_a_cpt/ckpt-1500
+[03:53:52] checkpoint 已存: runs/sd2_a_cpt/final
+[03:53:52] 训练完成：1512 步，29.9 分钟，平均 1,511 tok/s，峰值显存 19.64 GB

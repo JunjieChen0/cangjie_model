@@ -11,16 +11,17 @@ Qwen2.5-Coder-7B-Instruct + LoRA，在 1030 万 token 的仓颉语料上继续�
 | # | 结论 | 关键数字 |
 |---|---|---|
 | 1 | CPT 是低资源语言特化的首要手段 | HumanEval Pass@1 **1.2% → 40.2%**（33 倍），10.3M token、2 epoch LoRA |
-| 2 | 两种答案准入规则**无可检测差异** | seed42 +5.5pp、seed7 −2.4pp（方向相反）；合并 328 题 +1.5pp、p=0.649 |
-| 3 | SFT 稳定侵蚀 CPT 已获得的能力，与筛选方式无关 | 4 个数据点全部低于 CPT zero-shot，均值 **−8.6pp** |
-| 4 | 格式契约失配会让结果静默归零 | 数据教出「必带 `main()`」，CPT+B 真实 35.4% 被压到 14.0%（**−21.3pp**） |
+| 2 | 两种答案准入规则**无可检测差异** | CPT 条件 5 个训练种子合并 B−A **+0.6pp**（95% CI [−2.9, +4.1]），B 更好的种子 2/5 |
+| 3 | SFT 倾向于侵蚀 CPT 已获得的能力，与筛选方式无关 | 10 个单元中 9 个低于 CPT zero-shot，均值 **−6.0pp**（CI [−12.2, +0.2]） |
+| 4 | 格式契约失配会让结果静默归零 | 原样评分下 **5 个种子中 4 个** A/B 排序改变；seed42 CPT+B 真实 35.4% 被压到 14.0%；prompt 声明接口即可规避 |
 
 ## 实验设计
 
 - **A 组**（编译筛选）：候选只需 `cjc` 编译通过。
 - **B 组**（行为筛选）：候选还必须通过行为测试（stdout 与预期一致）。
 - 两组从同一候选池出发，B ⊂ A，A 按 token 预算下采样，报告 4032 / 4037 条，797K / 782K token（差 1.95%）。
-- CPT 条件额外用第二个随机种子（seed=7）重复整套 A/B 训练与评测，用于区分种子方差与真实效应。
+- CPT 条件用 5 个训练种子（42、7、1、2、3）重复整套 A/B 训练，每个适配器在两种生成 prompt（主结果 / 声明「不要输出 main」）下各评测一次；
+  设计先于数据写定，见 [SEEDS_PLAN.md](SEEDS_PLAN.md)，明细 `results/analysis/seed_replication.md`。
 
 ## 结果（剥离模型输出中的 `main()` 后）
 
@@ -30,8 +31,8 @@ Qwen2.5-Coder-7B-Instruct + LoRA，在 1030 万 token 的仓颉语料上继续�
 | **CPT zero-shot** | 0.0% | **40.2%** | 6.0% |
 | 基座 + A | 0.0% | 25.6% | 7.1% |
 | 基座 + B | 0.0% | 28.7% | 7.1% |
-| CPT + A（seed42 / seed7） | 1.6% | 29.9% / 31.7% | 4.8% |
-| CPT + B（seed42 / seed7） | 0.0% | 35.4% / 29.3% | 9.5% |
+| CPT + A（seed42；5 种子均值） | 1.6% | 29.9%；33.9% | 4.8% |
+| CPT + B（seed42；5 种子均值） | 0.0% | 35.4%；34.5% | 9.5% |
 
 ## 仓库结构
 
@@ -123,15 +124,17 @@ python scripts/bench/diag_main.py          # 按输出是否含 main() 分组
 python scripts/bench/strip_main_eval.py --tags cpt ab_b_cpt --stdx-dir <stdx 目录>
 ```
 
-`gen_cangjiebench.py` 中生成 prompt **不含**「不要输出 main」的约束 —— 报告里的数字就来自这个版本；
-加该约束的干净重生成未跑完（见下一节）。
+`gen_cangjiebench.py --prompt orig`（默认）为主结果所用 prompt；`--prompt nomain` 多一行「不要输出 main 函数」，
+输出带 `prompt_variant` 字段。早期 seed7 存档（`cjb_s7_*_cpt_HE.jsonl`）是 nomain 生成的，见 REPORT §2.2c。
+多种子分析：`python scripts/bench/seed_replication.py > results/analysis/seed_replication.md`；
+评测脚本 `scripts/bench/eval_tags.sh`，GPU 编排 `scripts/modelscope/seeds_more.sh`。
 
 ## 产物与完整性
 
 - `results/` 下为评测原始产物；`MANIFEST.sha256` 记录全部入库文件的 SHA-256。
-- LoRA 适配器（9 个，每个 162MB）**不入库**：单文件超过 GitHub 100MB 上限。
+- LoRA 适配器（15 个，每个 162MB）**不入库**：单文件超过 GitHub 100MB 上限。
   已归档到腾讯云 `cangjie-archive/runs/<条件>/final/adapter/`，并与本仓库文件名一一对应：
-  `cpt`、`sft_old`、`sftold_cpt`、`ab_a_base`、`ab_b_base`、`ab_a_cpt`、`ab_b_cpt`、`s7_a_cpt`、`s7_b_cpt`。
+  `cpt`、`sft_old`、`sftold_cpt`、`ab_a_base`、`ab_b_base`、`ab_a_cpt`、`ab_b_cpt`、`s7_a_cpt`、`s7_b_cpt`，以及新增种子 `sd{1,2,3}_{a,b}_cpt`。
 
 ## 已知问题
 
@@ -139,7 +142,7 @@ python scripts/bench/strip_main_eval.py --tags cpt ab_b_cpt --stdx-dir <stdx 目
    38% 的参考解本身跑不通。
 2. **ClassEval 生成上限 1024 token**：参考解 90 分位为 1080，约 15% 题目不可达；组间比较不受影响，
    绝对分数被压低。
-3. **多种子仅覆盖 CPT 条件**：基座的 +3.0pp、ClassEval 的 +4.8pp 仍是单种子结果。
+3. **多种子仅覆盖 CPT 条件的 HumanEval**：基座的 +3.0pp、ClassEval 的 +4.8pp 仍是单种子结果。
 4. **A/B 分组的 token 配平依赖当时候选池快照**：用当前 `results/synth/` 重建得到 4114 / 4119 条，
    而不是训练用的 4032 / 4037 条；实际训练集已入库于 `data/ab_a`、`data/ab_b`，以其为准。
 5. **SFT 数据分布与 HumanEval 不匹配**（合成任务是「复现 demo」，基准是「补全函数」），
