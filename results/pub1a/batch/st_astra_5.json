@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.2-astra",
+ "variant": "orig",
+ "effort": "low",
+ "input_file_id": "file-LQTVktn5bBLshNHNNaFpaA",
+ "batch_id": "batch_6b1a9be5662081908c8ab4f4581c408b",
+ "submitted": "2026-12-10T12:32:36+00:00",
+ "n_requests": 4,
+ "custom_ids": [
+  "160",
+  "161",
+  "162",
+  "163"
+ ],
+ "est_usd": 0.0192
+}
