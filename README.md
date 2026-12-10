@@ -11,15 +11,15 @@ Qwen2.5-Coder-7B-Instruct + LoRA，在 1030 万 token 的仓颉语料上继续�
 | # | 结论 | 关键数字 |
 |---|---|---|
 | 1 | CPT 是低资源语言特化的首要手段 | HumanEval Pass@1 **1.2% → 40.2%**（33 倍），10.3M token、2 epoch LoRA |
-| 2 | 两种答案准入规则**无可检测差异** | CPT 条件 5 个训练种子合并 B−A **+0.6pp**（95% CI [−2.9, +4.1]），B 更好的种子 2/5 |
+| 2 | 两种答案准入规则在五个种子中**未见稳定优势** | CPT 条件 5 个训练种子合并 B−A **+0.6pp**（按题聚类 95% CI [−2.9, +4.1]），逐种子 −8.5 至 +9.8pp，B 更好的种子 2/5；不作等效结论 |
 | 3 | SFT 倾向于侵蚀 CPT 已获得的能力，与筛选方式无关 | 10 个单元中 9 个低于 CPT zero-shot，均值 **−6.0pp**（CI [−12.2, +0.2]） |
-| 4 | 格式契约失配会让结果静默归零 | 原样评分下 **5 个种子中 4 个** A/B 排序改变；seed42 CPT+B 真实 35.4% 被压到 14.0%；prompt 声明接口即可规避 |
+| 4 | 格式契约失配会让结果静默归零 | 原样评分下 **5 个种子中 4 个** A/B 排序改变；seed42 CPT+B 真实 35.4% 被压到 14.0%；prompt 声明接口后五个种子均未再出现排序改变（限于当前基座、CPT 检查点、SFT 数据与评测集） |
 
 ## 实验设计
 
 - **A 组**（编译筛选）：候选只需 `cjc` 编译通过。
 - **B 组**（行为筛选）：候选还必须通过行为测试（stdout 与预期一致）。
-- 两组从同一候选池出发，B ⊂ A，A 按 token 预算下采样，报告 4032 / 4037 条，797K / 782K token（差 1.95%）。
+- 两组从同一候选池出发，B ⊂ A，A 按 token 预算下采样，报告 4032 / 4037 条，797K / 782K token（差 1.95%，配平时含 82 条验证集；训练部分 781K / 767K）。
 - CPT 条件用 5 个训练种子（42、7、1、2、3）重复整套 A/B 训练，每个适配器在两种生成 prompt（主结果 / 声明「不要输出 main」）下各评测一次；
   设计先于数据写定，见 [SEEDS_PLAN.md](SEEDS_PLAN.md)，明细 `results/analysis/seed_replication.md`。
 
@@ -100,8 +100,11 @@ python scripts/synth/synthesize_indep.py --index data/api_index.jsonl \
     --out results/synth/indep_s111.jsonl --stdx-dir <stdx 目录>
 
 # 3. A/B 分组
-python scripts/synth/build_ab_groups.py --inputs results/synth/indep_*.jsonl \
-    --out-dir data/ab_main --mode policy --seed 42
+python scripts/synth/build_ab_groups.py --inputs results/synth/indep_s111.jsonl \
+    results/synth/indep_s222.jsonl results/synth/indep_s333.jsonl results/synth/aliyun/indep_aliyun.jsonl \
+    --out-dir data/ab_main --mode policy --seed 42 --tokenizer <基座模型路径>   # 输入顺序有关
+python scripts/synth/split_ab.py data/ab_main/sft_Apolicy.jsonl data/ab_a     # 4032 train + 82 eval
+python scripts/synth/split_ab.py data/ab_main/sft_Bpolicy.jsonl data/ab_b     # 4037 train + 82 eval
 
 # 4. CPT（2 epoch，切块 1024）
 python scripts/modelscope/train.py --data-dir kaggle_dataset --mode cpt \
@@ -143,9 +146,10 @@ python scripts/bench/strip_main_eval.py --tags cpt ab_b_cpt --stdx-dir <stdx 目
 2. **ClassEval 生成上限 1024 token**：参考解 90 分位为 1080，约 15% 题目不可达；组间比较不受影响，
    绝对分数被压低。
 3. **多种子仅覆盖 CPT 条件的 HumanEval**：基座的 +3.0pp、ClassEval 的 +4.8pp 仍是单种子结果。
-4. **A/B 分组的 token 配平依赖当时候选池快照**：用当前 `results/synth/` 重建得到 4114 / 4119 条，
-   而不是训练用的 4032 / 4037 条；实际训练集已入库于 `data/ab_a`、`data/ab_b`，以其为准。
-   训练机上构建 A/B 前的候选池副本（2026-12-08 20:12）已存于 `results/synth/synthk_4090/`，尚未验证能否据此复现 4032 / 4037。
+4. ~~A/B 分组依赖当时候选池快照~~ **已关闭（2026-12-10）**：按上方第 3 步的命令，可从仓库内 4 个候选池
+   逐字节重建 `data/ab_main` 与 `data/ab_a`、`data/ab_b` 的 train / eval（内容、顺序、样本数、token 数均一致），
+   见 `results/analysis/ab_rebuild.md`。早先的 4114 / 4119 是拆出 82 条验证集之前的池大小。
+   `results/synth/synthk_4090/` 是训练机上 K 候选合成的另一批产物，不是 A/B 的输入。
 5. **SFT 数据分布与 HumanEval 不匹配**（合成任务是「复现 demo」，基准是「补全函数」），
    结论 3 不能外推为「SFT 在所有分布上无效」。
 
