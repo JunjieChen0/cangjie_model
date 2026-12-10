@@ -18,9 +18,9 @@
 
 ## 2. 模型
 
-### 主分析（11 个）
+### 主分析（10 个）
 
-| 厂商 | 模型名 | 版本 ID（待冒烟确认） | 能否关闭思考 |
+| 厂商 | 模型名 | 版本 ID（请求名） | 能否关闭思考 |
 |---|---|---|---|
 | OpenAI（官方 API） | gpt-6.2-astra | 官方只给别名，以响应 `model` 字段记录实际快照 | 不能（不接受 `none`） |
 | OpenAI（官方 API） | gpt-6-luna | 同上 | 能 |
@@ -31,9 +31,10 @@
 | 智谱 | glm-5.4 | `glm-5-4-261123` | 不能 |
 | 智谱 | glm-5.3-flash | `glm-5-3-flash-260828` | 不能 |
 | Kimi | kimi-k3.1-pro | `kimi-k3-1-pro-261024` | 不能 |
-| MiniMax | minimax-m4 | 待查 | 不能（温度固定为 1） |
 | Qwen | Qwen2.5-Coder-7B-Instruct（本文微调的起点） | 复用 `results/cangjiebench/cjb_base_HE.jsonl` | 无思考 |
 
+- 方舟 7 个模型均已在 Coding Plan 端点上用上表 ID 调通（2026-12-10）。响应的 `model` 字段有时只返回去掉日期的短名
+  （如 `doubao-seed-2-1-pro`），因此方舟模型的版本**以请求 ID 为准**，`resp_model` 仅作辅助记录。
 - 不按「强 / 弱」分组，也不据此下结论；目的只是覆盖不同能力档次。
 - Qwen 基座的生成设置与 API 模型不同（无思考、贪心、最多 1024 新 token）。这影响跨模型的绝对分数，
   **不影响**口径对比：每个模型的原样分与剥离分来自同一份输出。
@@ -58,13 +59,14 @@
 | kimi-k2.8-preview、kimi-k3 | 预览版 / 即将下线（2026-12-18） |
 | deepseek-v4.1-flash-economy | 与 v4.1-flash 同权重 |
 | doubao-seed-2.0-mini、glm-5.3 | 与已选模型同厂商且非同代；控制调用量 |
+| minimax-m4 | Coding Plan 不支持（返回 `UnsupportedModel`）；改走 MiniMax 官方订阅需另改脚本，且限额每 5 小时 30.4 万 token、须分 2–5 个时段跑完，代价过高 |
 
 ## 3. 生成设置（所有 API 模型一致）
 
 | 项 | 取值 |
 |---|---|
 | prompt | `scripts/bench/gen_cangjiebench.py` 的 `orig` 原文（`PROMPT_TMPL`，`extra` 为空），单轮 user 消息，无 system |
-| 思考 | 开启，`reasoning_effort = "low"`（4 个模型无法关闭思考，统一取 low 使参数一致） |
+| 思考 | 开启，`reasoning_effort = "low"`（部分模型无法关闭思考，统一取 low 使参数一致） |
 | max_tokens | 16384 |
 | temperature | 不传，用各模型默认值（部分模型固定为 1） |
 | 样本数 | 每题 1 个 |
@@ -72,7 +74,7 @@
 | 代码提取 | 与现有流程相同（`eval_cangjiebench.py` 的 `extract_code`） |
 | 截断 | `finish_reason = length` 或 `content` 为空，记为失败，不重试 |
 | 失败重试 | 仅网络错误 / 5xx 重试，最多 3 次；HTTP 4xx 记录后停下排查 |
-| 接口 | 方舟：Agent Plan `chat/completions` 逐条调用。OpenAI：冒烟用标准 `chat/completions`；正式生成用 **Batch API**（同一请求体，端点 `/v1/chat/completions`，按官方价五折） |
+| 接口 | 方舟：Coding Plan 端点 `https://ark.cn-beijing.volces.com/api/coding/v3`（经 `ARK_AGENT_PLAN_BASE_URL` 指定），`chat/completions` 逐条调用。OpenAI：冒烟用标准 `chat/completions`；正式生成用 **Batch API**（同一请求体，端点 `/v1/chat/completions`，按官方价五折） |
 
 **逐条存档字段**：`id`、`provider`、`model`（请求名）、`mode`（standard / batch）、`prompt_variant`、
 `reasoning_effort`、`resp_model`（响应返回的版本）、`raw_output`（content）、`failed_content`、
@@ -86,7 +88,7 @@
 
 ```bash
 # 方舟（冒烟加 --limit 10）
-python scripts/bench/gen_api_models.py run --provider ark --model glm-5.4 \
+python scripts/bench/gen_api_models.py run --provider ark --model glm-5-4-261123 \
   --bench HumanEval_Cangjie.jsonl --out cjb_pub_glm54_HE.jsonl
 # OpenAI 冒烟（标准接口，花费上限默认 $10）
 python scripts/bench/gen_api_models.py run --provider openai --model gpt-6.2-astra \
@@ -116,28 +118,28 @@ Batch 中个别失败的题：用 `run --provider openai` 指向同一输出文�
 |---|---|---|
 | M1 | 额外入口率 | `generated_code` 匹配 `\bmain\s*\(` 的条数 / 164 |
 | P | Pass@1 | 原样、剥离两种口径各一个，及其差值（剥离 − 原样） |
-| F | 排序翻转对数 | 55 对模型中，差值符号在两种口径下不同的对数（差值为 0 视为单独一类） |
-| τ | 排名一致性 | 两种口径下 11 个模型排名的 Kendall τ |
+| F | 排序翻转对数 | 45 对模型中，差值符号在两种口径下不同的对数（差值为 0 视为单独一类） |
+| τ | 排名一致性 | 两种口径下 10 个模型排名的 Kendall τ |
 | D | 成对差值 | 每对模型两种口径下的差值（pp）、配对 bootstrap 95% CI（10000 次，种子 2026）、McNemar 精确 p |
 
 另报：每个模型的截断条数、平均输出 / 思考 token。
 
 ## 5. 判定规则（措辞随结果机械确定）
 
-- **F ≥ 1**：写「评测口径会改变公开模型之间的排序（F/55 对）」，并列出翻转的模型对及其 D。
+- **F ≥ 1**：写「评测口径会改变公开模型之间的排序（F/45 对）」，并列出翻转的模型对及其 D。
 - **F = 0**：写「在这些模型上，口径只影响绝对分数，不改变排序」，并报告各模型 M1，作为现象的适用边界。
 - 「大规模出现」沿用 SEEDS_PLAN：某模型 M1 ≥ 20%（≥ 33/164）。
 - 补充模型（教师）的结果单独成表，不计入 F 和 τ。
 
 ## 6. 执行步骤
 
-1. **冒烟测试**（每个模型 10 题，共约 100 次调用）：确认模型 ID 可用、`resp_model` 与 §2 一致、
+1. **冒烟测试**（每个模型 10 题，共约 90 次调用）：确认模型 ID 可用、`resp_model` 与 §2 一致、
    `reasoning_effort=low` 生效、`content` 与 `reasoning_content` 分开返回；记录每题 token 用量与积分消耗，
    据此估算全量成本。任一模型异常（如思考过长频繁截断）在冻结前决定调参或剔除。冒烟输出不进入正式结果。
    **OpenAI 预算判定**（余额 $11）：按 gpt-6.2-astra 冒烟 10 题的平均输出 token（含思考）决定——
    ≤ 2,500：保持 Astra + Luna；> 2,500：改为 gpt-6.2-sol + Luna，或先充值再用 Astra。结论写进冻结提交。
 2. **冻结**：补齐 §2 版本号与补充模型的取舍，提交本文件。
-3. **正式生成**：10 个 API 模型 × 164 题 = 1640 次调用（补充模型另计）。
+3. **正式生成**：9 个 API 模型 × 164 题 = 1476 次调用（补充模型另计）。
 4. **评分**：腾讯云评测机，现有流水线。
 5. **分析**：按 §4、§5 出结果；分析脚本在冻结后、看结果前写好。
 6. **改稿**：据结果调整标题、摘要、引言。
@@ -145,8 +147,8 @@ Batch 中个别失败的题：用 `run --provider openai` 指向同一输出文�
 ## 7. 资源与成本（估算，以冒烟实测为准）
 
 - 每次调用：输入约 300 token（最长约 3K）；输出约 1K–3K token（含 low 档思考）。
-- 方舟 8 个模型合计：输入约 40 万，输出约 130 万–400 万 token；预留 10% 给冒烟与重试。
-  Agent Plan 按积分抵扣、各模型系数不同，实际额度以控制台为准。
+- 方舟 7 个模型合计：输入约 35 万，输出约 115 万–350 万 token；预留 10% 给冒烟与重试。
+  走 Coding Plan 额度，实际用量以控制台为准。
 - OpenAI 官方价（每百万 token，2026-12-10 定价页）：
 
   | 模型 | 标准 输入 / 输出 | Batch 输入 / 输出 |
@@ -159,7 +161,7 @@ Batch 中个别失败的题：用 `run --provider openai` 指向同一输出文�
   冒烟（标准价）$0.3–$1.3；合计约 $2.6–$11.8。预算 $11。
 - 标准接口调用：生成脚本按每次返回的 `usage` 累计 OpenAI 花费，**达到 $10 即停止**并记录已完成的题号。
 - Batch 一次性提交、无法中途按花费停止：提交前按冒烟实测均值估算费用，估算超过（$10 − 已花费）则不提交。
-- API Key 由执行者在运行机上设为环境变量（方舟：`ARK_AGENT_PLAN_API_KEY`；OpenAI：`OPENAI_API_KEY`），不写入仓库。
+- API Key 由执行者在运行机上设为环境变量（方舟：`ARK_AGENT_PLAN_API_KEY`，并将 `ARK_AGENT_PLAN_BASE_URL` 设为上述 Coding Plan 端点；OpenAI：`OPENAI_API_KEY`），不写入仓库。
 
 ## 8. 已知限制（写进论文 Threats）
 
