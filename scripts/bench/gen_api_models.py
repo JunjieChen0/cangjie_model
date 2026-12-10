@@ -3,10 +3,11 @@
 
 三种调用方式：
   run            逐条调用（方舟全部模型；OpenAI 冒烟）。支持断点续跑、OpenAI 花费上限。
-  batch-prepare  生成 OpenAI Batch 请求文件（jsonl）。
+  batch-prepare  生成 OpenAI Batch 请求文件（jsonl）；可跳过已完成的题、每批限量（分批提交）。
   batch-submit   估算费用、上传并提交 Batch；估算超出剩余预算则拒绝。
   batch-status   查询 Batch 状态。
   batch-collect  下载 Batch 结果，转成与 run 相同的记录格式。
+  spent          汇总输出文件的已完成题数、花费与平均输出 token（只读，用于分批门槛）。
 
 prompt 直接从 gen_cangjiebench.py 源码读取（该文件顶层导入 torch，不能 import），
 保证与主结果所用 orig 文本逐字一致；代码提取复用 eval_cangjiebench.extract_code。
@@ -240,6 +241,14 @@ def cmd_run(a: argparse.Namespace) -> int:
 
 def cmd_batch_prepare(a: argparse.Namespace) -> int:
     rows = load_bench(a.bench, a.limit)
+    if a.done_out:
+        done, _ = read_done(Path(a.done_out))
+        rows = [r for r in rows if r["id"] not in done]
+    if a.max_n:
+        rows = rows[:a.max_n]
+    if not rows:
+        log("没有待做的题，不写请求文件。")
+        return 1
     with open(a.requests, "w", encoding="utf-8") as f:
         for r in rows:
             body = request_body("openai", a.model, build_messages(r["prompt"], a.variant),
@@ -285,7 +294,8 @@ def cmd_batch_submit(a: argparse.Namespace) -> int:
         "completion_window": "24h"}).encode("utf-8")))
     state = {"model": model, "variant": a.variant, "effort": a.effort,
              "input_file_id": f["id"], "batch_id": b["id"], "submitted": now_utc(),
-             "n_requests": len(reqs), "est_usd": round(est, 4)}
+             "n_requests": len(reqs), "custom_ids": [r["custom_id"] for r in reqs],
+             "est_usd": round(est, 4)}
     Path(a.state).write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"已提交 batch {b['id']}，状态 {b.get('status')}；状态文件 {a.state}")
     return 0
@@ -334,8 +344,23 @@ def cmd_batch_collect(a: argparse.Namespace) -> int:
             done.add(rid)
             n_ok += 1
     done, spent = read_done(out)
-    log(f"写入 {n_ok} 条，失败 {n_err} 条；文件共 {len(done)}/{state['n_requests']}，花费 ${spent:.4f}")
-    return 0 if len(done) == state["n_requests"] else 1
+    # 分批提交时多个 batch 写同一输出文件：只按本批的题号判断是否收齐
+    mine = {id_map[c] for c in state["custom_ids"]}
+    n_mine = len(mine & done)
+    log(f"写入 {n_ok} 条，失败 {n_err} 条；本批 {n_mine}/{len(mine)}，"
+        f"文件共 {len(done)} 条，累计花费 ${spent:.4f}")
+    return 0 if n_mine == len(mine) else 1
+
+
+def cmd_spent(a: argparse.Namespace) -> int:
+    out = Path(a.out)
+    recs = [json.loads(l) for l in open(out, encoding="utf-8") if l.strip()] if out.exists() else []
+    spent = sum(r.get("cost_usd") or 0.0 for r in recs)
+    outs = [(r.get("usage") or {}).get("completion_tokens") or 0 for r in recs]
+    mean = sum(outs) / len(outs) if outs else 0.0
+    status = {s: sum(r["status"] == s for r in recs) for s in ("ok", "truncated", "empty")}
+    log(f"{a.out}：{len(recs)} 条，状态 {status}，花费 ${spent:.4f}，平均输出 {mean:.0f} token")
+    return 0
 
 
 # ---------------------------------------------------------------- CLI
@@ -364,6 +389,8 @@ def main() -> int:
     p = sub.add_parser("batch-prepare")
     gen_args(p)
     p.add_argument("--requests", required=True)
+    p.add_argument("--done-out", help="跳过该输出文件中已完成的题（分批提交、补跑用）")
+    p.add_argument("--max-n", type=int, help="本批最多取 N 题")
     p.set_defaults(fn=cmd_batch_prepare)
 
     p = sub.add_parser("batch-submit")
@@ -385,6 +412,10 @@ def main() -> int:
     p.add_argument("--bench", required=True, help="用于把 custom_id 映射回原始 id")
     p.add_argument("--out", required=True)
     p.set_defaults(fn=cmd_batch_collect)
+
+    p = sub.add_parser("spent")
+    p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_spent)
 
     a = ap.parse_args()
     return a.fn(a)
