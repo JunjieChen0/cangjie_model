@@ -145,6 +145,7 @@ python scripts/bench/strip_main_eval.py --tags cpt ab_b_cpt --stdx-dir <stdx 目
 3. **多种子仅覆盖 CPT 条件的 HumanEval**：基座的 +3.0pp、ClassEval 的 +4.8pp 仍是单种子结果。
 4. **A/B 分组的 token 配平依赖当时候选池快照**：用当前 `results/synth/` 重建得到 4114 / 4119 条，
    而不是训练用的 4032 / 4037 条；实际训练集已入库于 `data/ab_a`、`data/ab_b`，以其为准。
+   训练机上构建 A/B 前的候选池副本（2026-12-08 20:12）已存于 `results/synth/synthk_4090/`，尚未验证能否据此复现 4032 / 4037。
 5. **SFT 数据分布与 HumanEval 不匹配**（合成任务是「复现 demo」，基准是「补全函数」），
    结论 3 不能外推为「SFT 在所有分布上无效」。
 
