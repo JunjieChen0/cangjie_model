@@ -1,0 +1,12 @@
+[03:49:55] deepseek-v4-pro-ga-260813: 共 10 题，已完成 0，待做 10；已花费 $0.0000
+[03:50:03] 3 ok resp_model=deepseek-v4-pro out_tok=340 累计 $0.0000
+[03:50:05] 2 ok resp_model=deepseek-v4-pro out_tok=348 累计 $0.0000
+[03:50:25] 4 ok resp_model=deepseek-v4-pro out_tok=1005 累计 $0.0000
+[03:50:29] 5 ok resp_model=deepseek-v4-pro out_tok=1080 累计 $0.0000
+[03:50:32] 0 ok resp_model=deepseek-v4-pro out_tok=1416 累计 $0.0000
+[03:50:37] 8 ok resp_model=deepseek-v4-pro out_tok=230 累计 $0.0000
+[03:50:37] 7 ok resp_model=deepseek-v4-pro out_tok=313 累计 $0.0000
+[03:50:43] 1 ok resp_model=deepseek-v4-pro out_tok=2055 累计 $0.0000
+[03:50:59] 9 ok resp_model=deepseek-v4-pro out_tok=1115 累计 $0.0000
+[03:51:02] 6 ok resp_model=deepseek-v4-pro out_tok=1572 累计 $0.0000
+[03:51:02] 结束：已完成 10/10，未完成 0，花费 $0.0000

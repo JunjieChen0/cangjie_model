@@ -1,0 +1,25 @@
+{
+ "gen": "cjb_pub_glm54_HE.jsonl",
+ "n": 10,
+ "pass_orig": 5,
+ "pass_strip": 5,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "0",
+  "2",
+  "3",
+  "4",
+  "8"
+ ],
+ "pass_strip_ids": [
+  "0",
+  "2",
+  "3",
+  "4",
+  "8"
+ ]
+}

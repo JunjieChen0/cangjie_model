@@ -1,0 +1,35 @@
+{
+ "gen": "cjb_pub_astra_HE.jsonl",
+ "n": 10,
+ "pass_orig": 10,
+ "pass_strip": 10,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ],
+ "pass_strip_ids": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ]
+}

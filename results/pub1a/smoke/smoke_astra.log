@@ -1,0 +1,12 @@
+[03:52:14] gpt-6.2-astra: 共 10 题，已完成 0，待做 10；已花费 $0.0000
+[03:52:16] 2 ok resp_model=gpt-6.2-astra out_tok=26 累计 $0.0024
+[03:52:17] 0 ok resp_model=gpt-6.2-astra out_tok=89 累计 $0.0077
+[03:52:17] 3 ok resp_model=gpt-6.2-astra out_tok=67 累计 $0.0121
+[03:52:18] 1 ok resp_model=gpt-6.2-astra out_tok=132 累计 $0.0189
+[03:52:20] 5 ok resp_model=gpt-6.2-astra out_tok=80 累计 $0.0237
+[03:52:20] 4 ok resp_model=gpt-6.2-astra out_tok=129 累计 $0.0305
+[03:52:21] 7 ok resp_model=gpt-6.2-astra out_tok=72 累计 $0.0349
+[03:52:22] 6 ok resp_model=gpt-6.2-astra out_tok=176 累计 $0.0435
+[03:52:23] 8 ok resp_model=gpt-6.2-astra out_tok=75 累计 $0.0482
+[03:52:23] 9 ok resp_model=gpt-6.2-astra out_tok=97 累计 $0.0536
+[03:52:23] 结束：已完成 10/10，未完成 0，花费 $0.0536

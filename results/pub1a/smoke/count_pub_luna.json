@@ -1,0 +1,31 @@
+{
+ "gen": "cjb_pub_luna_HE.jsonl",
+ "n": 10,
+ "pass_orig": 8,
+ "pass_strip": 8,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "0",
+  "2",
+  "3",
+  "4",
+  "5",
+  "7",
+  "8",
+  "9"
+ ],
+ "pass_strip_ids": [
+  "0",
+  "2",
+  "3",
+  "4",
+  "5",
+  "7",
+  "8",
+  "9"
+ ]
+}

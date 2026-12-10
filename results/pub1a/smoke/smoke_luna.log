@@ -1,0 +1,12 @@
+[03:51:59] gpt-6-luna: 共 10 题，已完成 0，待做 10；已花费 $0.0000
+[03:52:02] 3 ok resp_model=gpt-6-luna out_tok=183 累计 $0.0001
+[03:52:05] 2 ok resp_model=gpt-6-luna out_tok=433 累计 $0.0003
+[03:52:05] 1 ok resp_model=gpt-6-luna out_tok=555 累计 $0.0006
+[03:52:05] 0 ok resp_model=gpt-6-luna out_tok=528 累计 $0.0009
+[03:52:08] 4 ok resp_model=gpt-6-luna out_tok=536 累计 $0.0012
+[03:52:10] 7 ok resp_model=gpt-6-luna out_tok=477 累计 $0.0015
+[03:52:10] 8 ok resp_model=gpt-6-luna out_tok=194 累计 $0.0016
+[03:52:11] 5 ok resp_model=gpt-6-luna out_tok=598 累计 $0.0019
+[03:52:12] 6 ok resp_model=gpt-6-luna out_tok=716 累计 $0.0023
+[03:52:14] 9 ok resp_model=gpt-6-luna out_tok=374 累计 $0.0025
+[03:52:14] 结束：已完成 10/10，未完成 0，花费 $0.0025

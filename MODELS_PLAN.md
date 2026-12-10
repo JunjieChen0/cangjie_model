@@ -1,7 +1,7 @@
 # 公开模型 × 两种评测口径 · 实验计划（1a）
 
-> **状态：草稿，未冻结。** 冒烟测试（§6 第 1 步）完成后，补记 OpenAI 两个模型的 `resp_model`、定下补充模型的取舍，并提交冻结；
-> 冻结提交须早于任何正式生成。若事后偏离本文，须在报告中逐条说明。
+> **状态：已冻结（2026-12-10）。** 冒烟测试已完成（结果见 §6.1），本提交即冻结提交，早于任何正式生成。
+> 若事后偏离本文，须在报告中逐条说明。
 
 ## 0. 为什么要做
 
@@ -22,8 +22,8 @@
 
 | 厂商 | 模型名 | 版本 ID（请求名） | 能否关闭思考 |
 |---|---|---|---|
-| OpenAI（官方 API） | gpt-6.2-astra | 官方只给别名，以响应 `model` 字段记录实际快照 | 不能（不接受 `none`） |
-| OpenAI（官方 API） | gpt-6-luna | 同上 | 能 |
+| OpenAI（官方 API） | gpt-6.2-astra | `gpt-6.2-astra`（冒烟响应 `model` 字段原样返回别名，无带日期快照） | 不能（不接受 `none`） |
+| OpenAI（官方 API） | gpt-6-luna | `gpt-6-luna`（同上） | 能 |
 | 豆包 | doubao-seed-2.1-pro | `doubao-seed-2-1-pro-260915` | 能 |
 | 豆包 | doubao-seed-2.1-lite | `doubao-seed-2-1-lite-260915` | 能 |
 | DeepSeek | deepseek-v4-pro | `deepseek-v4-pro-ga-260813` | 能 |
@@ -41,7 +41,7 @@
 
 ### 补充（不进主分析，单独标注）
 
-- `deepseek-v4.1-flash`（`deepseek-v4-1-flash-261017`）：SFT 数据的**教师模型**。可选。
+- `deepseek-v4.1-flash`（`deepseek-v4-1-flash-261017`）：SFT 数据的**教师模型**。冒烟通过，**纳入**（只占 Coding Plan 额度），结果单独成表。
 
 ### OpenAI 模型的选择
 
@@ -113,12 +113,14 @@ Batch 中个别失败的题：用 `run --provider openai` 指向同一输出文�
 两种口径**用同一提取结果、同一测试驱动、同一评测器与环境**（`eval_cangjiebench.py`，静态 stdx，环境变量同 `eval_tags.sh`），
 唯一差别是源代码是否经 `strip_main` 剥离 `main()`：
 1. 原样口径：直接评测 `generated_code`。
-2. 剥离口径（主结果）：用 `strip_main`（与 `strip_main_eval.py` 同一函数）剥离后，在同一环境评测。
-   现有 `unified_env_prep.py` 写死了历史 26 个标签，1a 需按输入文件改写一个同逻辑的版本，**冻结前**写好并在冒烟输出上跑通。
+2. 剥离口径（主结果）：`scripts/bench/strip_main_1a.py prep` 用 `strip_main`（与 `strip_main_eval.py` 同一函数）剥离全部 164 条，
+   再用同一 `eval_cangjiebench.py` 评测；`strip_main_1a.py count` 汇总 Pass@1 与下列入口计数。
+   该脚本在历史 26 个标签上复现了 `results/analysis/unified_env.md` 的全部计数（4264 / 544 / 526 / 487 / 恢复 140 / 反向 0）；
+   冻结前须在冒烟输出上跑通。
 3. 对照：旧 `strip_main_eval.py`（链接搜索路径不同）的结果只作一致性核对，不进主结果。
 
 **入口计数**（每个模型）：正则命中（`\bmain\s*\(`）、实际剥离（`strip_main` 改动了代码）、
-确认入口冲突（原样口径编译失败且报错为 `main` 重载冲突）、剥离后恢复通过（原样失败、剥离后通过）。
+确认入口冲突（原样口径编译失败且评测器记录的首个报错为 `function 'main' has overload conflicts`，为下界）、剥离后恢复通过（原样失败、剥离后通过）；另报反向条数（原样通过、剥离后失败），应为 0。
 
 **指标**：
 
@@ -154,9 +156,21 @@ Batch 中个别失败的题：用 `run --provider openai` 指向同一输出文�
    **放行条件**（全部满足才可正式生成）：冒烟通过；统一环境评分在冒烟输出上跑通；
    统计定义（§4、§5）与预算门槛（§7）已写入冻结提交。
 3. **正式生成**：9 个 API 模型 × 164 题 = 1476 次调用（补充模型另计）。Astra、Luna 按 §7 分批提交。
-4. **评分**：腾讯云评测机，现有流水线。
-5. **分析**：按 §4、§5 出结果；分析脚本在冻结后、看结果前写好。
+4. **评分**：腾讯云评测机，`scripts/bench/eval_pub1a.sh`（`strip_main_1a.py` prep → 两次 `eval_cangjiebench.py` → count）。
+5. **分析**：`scripts/bench/analyze_pub1a.py`，随本冻结提交写定，只在冒烟数据上跑过；输出 `results/analysis/pub1a.md`。
 6. **改稿**：据结果调整标题、摘要、引言。
+
+### 6.1 冒烟结果（2026-12-10，id 0–9，存档 `results/pub1a/smoke/`）
+
+- 10 个模型（9 个主分析 + 教师）全部通过五项验收：上限字段与 `reasoning_effort=low` 均被接受，100 条全部 `ok`，
+  无截断、无空 `content`，`usage` 齐全，响应版本已记录。
+- 平均输出 token（含思考）：Astra 94、Luna 459、豆包 pro 436 / lite 2023、DeepSeek v4-pro 947 / v4-flash 345、
+  GLM-5.4 143、GLM-5.3-flash 113、Kimi 358、教师 1290。Astra 在 low 档下思考 token 为 0；两个 GLM 仅 1–3，
+  即 low 档下几乎不思考（据实记录，不改设置）。
+- 10 题中所有模型的 M1 均为 0（冒烟样本小，不据此下结论）。
+- 统一环境评分（`eval_pub1a.sh`）与分析脚本（`analyze_pub1a.py --n 10 --no-ref`）在冒烟输出上跑通。
+- **OpenAI 预算判定**：冒烟花费 $0.056。Astra 全量估算 164 × (300 × $4 + 1.5 × 94 × $20) / 10⁶ ≈ **$0.66**，
+  低于 $10 − $0.056 − $0.5，**无需充值**，保持 Astra + Luna；仍按 §7 分批提交。
 
 ## 7. 资源与成本（估算，以冒烟实测为准）
 

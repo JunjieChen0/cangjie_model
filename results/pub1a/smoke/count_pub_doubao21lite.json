@@ -1,0 +1,19 @@
+{
+ "gen": "cjb_pub_doubao21lite_HE.jsonl",
+ "n": 10,
+ "pass_orig": 2,
+ "pass_strip": 2,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "3",
+  "8"
+ ],
+ "pass_strip_ids": [
+  "3",
+  "8"
+ ]
+}
