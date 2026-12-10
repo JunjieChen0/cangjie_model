@@ -165,6 +165,17 @@ def report() -> None:
         _, _, _, p = mcnemar(o["st"], n["st"])
         print(f"| {name} | {o['main']} → {n['main']} | {ko} → {kn} | {pp((kn - ko) / N)}pp（{p:.4f}） |")
 
+    # 附加（预注册之外）：10 个 SFT 适配器合并的 nomain − orig，按题聚类
+    sft_keys = [(s, g) for s in SEEDS for g in "ab"
+                if cells[(s, g, "orig")] and cells[(s, g, "nomain")]]
+    for proto, name in (("raw", "原样"), ("st", "剥离")):
+        pairs = [(cells[(s, g, "orig")][proto], cells[(s, g, "nomain")][proto]) for s, g in sft_keys]
+        d = sum(n[i] - o[i] for o, n in pairs for i in o) / (N * len(pairs))
+        lo, hi = cluster_boot(pairs)
+        print(f"\n- 附加：{len(pairs)} 个 SFT 适配器合并 nomain − orig（{name}）："
+              f"{pp(d)}pp，按题聚类 95% CI [{pp(lo)}, {pp(hi)}]", end="")
+    print()
+
     print("\n## 4. RQ3：A/B 合并（剥离口径，按题聚类重抽样）\n")
     print("| prompt | 种子 | A | B | B−A | 95% CI | 仅A过 | 仅B过 | McNemar p | B>A 的种子 |")
     print("|---|---|---|---|---|---|---|---|---|---|")
@@ -181,6 +192,20 @@ def report() -> None:
         tot = N * len(ss)
         print(f"| {p} | {','.join(map(str, ss))} | {ka}/{tot} | {kb}/{tot} | {pp((kb - ka) / tot)}pp | "
               f"[{pp(lo)}, {pp(hi)}] | {n01} | {n10} | {pv:.4f} | {win}/{len(ss)} |")
+
+    # 附加（预注册之外）：逐次去掉一个种子后的合并 B−A（描述性）
+    for p in PROMPTS:
+        ss = [s for s in SEEDS if (s, p) in units]
+        if len(ss) < 2:
+            continue
+        loo = []
+        for drop in ss:
+            rest = [s for s in ss if s != drop]
+            d = sum(sum(cells[(s, "b", p)]["st"].values()) - sum(cells[(s, "a", p)]["st"].values())
+                    for s in rest) / (N * len(rest))
+            loo.append(f"去 {drop}：{pp(d)}")
+        print(f"\n- 附加：{p} 留一种子 B−A（pp）：{'；'.join(loo)}", end="")
+    print()
 
     print("\n## 5. RQ1：SFT 相对 CPT zero-shot（剥离口径）\n")
     for p in PROMPTS:
