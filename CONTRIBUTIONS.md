@@ -62,7 +62,7 @@
 | 作者 | 提交 |
 |---|---|
 | Yuyao Jiang | `f7c5903`、`09af5fd`、`959d49b`、`f049aff`、`42df340`、`0b50187` |
-| Junjie Chen | `23a8eb2`、`9f5e453`、`b909009`、`e1fbac9`、`c1083df`、`e0d3e7c`、`c5f426b` |
+| Junjie Chen | `39a393f`、`18bd8d7`、`5e9d01d`、`e8edeb9`、`4876193`、`c08330c`、`70942a6` |
 
 注：两部分各自的「ClassEval 复评」不是同一项工作。ClassEval 的剥离复评和 82 题分析属于第一作者（`959d49b`、`0b50187`）。
 第二作者的多种子复现只涉及 HumanEval。
