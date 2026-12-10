@@ -126,7 +126,7 @@ seed7 两个条件各只有 9 条附带 `main()`，两种口径**逐题判定完
 > 实际被剥离的条数可能略少：`strip_main` 在剔除后已无 `func`/`class` 定义时保留原样（判失败）。
 > 由此 seed42 CPT+B 为 90 条含 / 89 条剥离，seed7 CPT+A 为 9 / 8，ClassEval CPT+B 为 9 / 8，其余条件两数相同。
 
-**统一到剥离口径后**，seed42 +5.5pp（p=0.163）、seed7 −2.4pp（p=0.652），
+**统一到剥离口径后**，seed42 +5.5pp（p=0.163）、seed7（nomain prompt）−2.4pp（p=0.652），
 合并 +1.5pp（95% CI [−3.7, +7.0]，按题聚类重抽样）、p=0.649。这是早期两种子结论的依据，
 但两种子用的生成 prompt 不同（见上方更正）；同口径的 5 种子结果以 §2.2b 为准。原始逐题记录见
 `results/stripped/cjbres_stripped_*_HE.jsonl`，复算脚本见 `scripts/bench/reconcile.py`。
@@ -306,7 +306,7 @@ CPT 本身是单次训练。「B 比 A 伤害更小」不成立：B 更好的种
 
 | 项 | 证据 |
 |---|---|
-| 10 个模型条件训练 | base / cpt / sftold / sftold_cpt / ab_a_base / ab_b_base / ab_a_cpt / ab_b_cpt / s7_a_cpt / s7_b_cpt |
+| 模型条件训练 | 原有的 base / cpt / sftold / sftold_cpt / ab_a_base / ab_b_base / ab_a_cpt / ab_b_cpt / s7_a_cpt / s7_b_cpt，加新训 sd1/sd2/sd3 × A/B 共 6 个（`runs/sd*_cpt`，归档于腾讯云 `cangjie-archive`） |
 | 6 个主模型 × 3 基准评测 | 文档集 62、HumanEval 164、ClassEval 84 全部完成 |
 | **CPT 条件 A/B × 5 个训练种子 × 2 种 prompt** | 20 份 HumanEval 输出 + 参照 4 份，预注册（`SEEDS_PLAN.md`），环境冒烟逐字一致 |
 | 全部关键数字核对 | 与产物逐一比对一致 |
