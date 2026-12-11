@@ -6,6 +6,7 @@
 ## 第 0 级：从存档记录复算（Python 3.10+，numpy、scipy）
 
 在仓库根目录运行，输出与 `results/analysis/` 下的同名文件逐字一致（`audit_main544.md` 末尾有一节手工追加的核查要点，不由脚本生成）。
+存档报告是在 Windows 上生成的，换行为 CRLF，并按原样入库（`.gitattributes` 为 `* -text`）；在 Linux/macOS 上比对时请忽略行尾 `\r`，例如 `diff --strip-trailing-cr` 或 `cmp <输出> <(tr -d '\r' < <存档>)`。
 
 | 论文内容 | 命令 | 对照文件 |
 |---|---|---|
@@ -41,7 +42,7 @@ python scripts/bench/analyze_ext.py report --src "$UPSTREAM/Results" --from-coun
 |---|---|
 | 系统 | Ubuntu，Linux 6.8.0 x86_64；Python 3.12.3 |
 | 仓颉编译器 | `cjc` 1.0.6（cjnative，target x86_64-unknown-linux-gnu）；`bin/cjc` SHA-256 前 16 位 `3a08afe65dcaf1d2` |
-| 扩展库 stdx | `linux_x86_64_llvm`，`package.json` 版本 1.0.0.1；`static/stdx` 下 34 个 `.a` 按路径排序后拼接的 SHA-256 前 16 位 `708929dc7ff5fa22` |
+| 扩展库 stdx | `linux_x86_64_llvm`，`package.json` 版本 1.0.0.1；`static/stdx` 下 34 个 `.a` 按字节序路径排序（`LC_ALL=C sort`）后拼接的 SHA-256 前 16 位 `5c32738cfa075f5b`（按 `en_US.UTF-8` 排序则为 `708929dc7ff5fa22`，早期记录用的是这个值） |
 | 基准 | `results/benchmark/HumanEval_Cangjie.jsonl`，SHA-256 前缀 `a30ed09a`（与上游同名文件相同） |
 
 SDK 与 stdx 二进制不随仓库分发，请从仓颉官方渠道获取上表对应版本（Linux x86_64），用上表哈希核对。
@@ -57,6 +58,7 @@ export LD_LIBRARY_PATH=$STDX/dynamic/stdx:$CANGJIE_HOME/lib:$CANGJIE_HOME/runtim
 ### 命令
 
 - 生成文件 → 两种口径的逐题判定：把 `eval_cangjiebench.py`、`strip_main_eval.py`、`strip_main_1a.py`、`eval_pub1a.sh`、基准与 `cjb_pub_<tag>_HE.jsonl` 放进一个**新的空目录**，运行 `bash eval_pub1a.sh <tag> …`（已有产出会被跳过）。
+  `eval_pub1a.sh` 用 `CJC`（默认 `$CANGJIE_HOME/bin/cjc`）指定编译器。提交 `e69a1ba` 中的版本未传 `--cjc`，评测器会回落到 `/opt/cangjie/cangjie/bin/cjc`；SDK 不在该路径时，请用之后的版本，或在两条 `eval_cangjiebench.py` 命令后补上 `--cjc "$CANGJIE_HOME/bin/cjc"`。
 - 公开归档：`python scripts/bench/analyze_ext.py convert --src "$UPSTREAM/Results" --out <dir>`，在评测机上对 `ext_tags.txt` 中的标签运行 `eval_pub1a.sh`（`ext_tags.txt` 的行尾须为 LF），再用 `report --dir <dir>` 生成报告。
 - 审计：`audit_main544.py prep`（本地；`--source archive|fn|ext|pub1a`）→ `compile`（评测机）→ `classify`（本地）。人工审核清单与屏蔽材料：`review.py freeze --ext-dir <公开归档审计目录> --packet-dir <仓库外目录>`，生成的文件哈希应与 `results/audit_review/freeze.json` 一致。
 
