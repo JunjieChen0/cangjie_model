@@ -1,0 +1,2 @@
+compile rc 0
+runs 50 exit codes {1: 30, 0: 20} pass(rc=0) 20

@@ -25,3 +25,17 @@
 - 所有格子的「反向」均为 0：剥离不会让原样通过的题失败。
 - 按 EXT_PLAN §3，Syntax_Constrained 的参考文本中含有 main() 示例，方法间 M1 的差异只作描述，不作因果解释。
 - 56 个 `count_pub_ext_*.json` 存入 `results/ext/`，字段为计数和通过题号，不含生成文本，供复算 `ext.md` 使用。
+
+## 与上游判定不一致的 1 条（2026-12-11 补，导师意见 P0-2，事后分析）
+
+- **位置**：Text_to_Code / Syntax_Constrained，Kimi-K2-Instruct-0905，题号 32（`find_zero`）。
+- **判定**：上游 `passed=True`（`failure_kind=passed`，耗时约 29 s）；本环境原样为 `assert_failed`（`Exception: Test Failed!`），剥离口径为 `pass`。
+- **原因**：候选代码用未设种子的 `Random()` 选牛顿迭代起点，测试结果随运行而变。候选不含 `main`（M1 不命中），剥离不改动源码，两种口径判定不同只是两次独立运行。
+- **影响**：
+  - 这一条被计入 Kimi-K2 在该设置下的「恢复 2」，实为非确定性，真实由剥离救回的只有 1 条。
+  - 全部 56 格中「源码未被剥离改动、判定却变化」的只有这 1 条（逐格核对）。
+  - 敏感性：在该设置 6 个模型中都去掉第 32 题重算（`analyze_ext.py report --from-counts results/ext --exclude-task ext_t2c_syntax:32`，输出 `ext_sens_t2c32.md`）：F 仍为 1/15（Qwen3-235B vs Qwen3-Coder，原样 86:70，剥离 87:88），T = 0，τ-b 不变；P(F≥1) 由 0.844 变为 0.816。其余 9 个设置不受影响。
+- **复算**：新增的 `--from-counts` 选项只读 `results/ext/count_pub_ext_*.json` 与上游 records，重算结果与 `ext.md` 逐字一致，不需要评分产出或编译环境。
+- **非确定性的直接证据**（2026-12-11 补）：在评测机上把该候选与第 32 题测试驱动拼成同一程序（SHA-256 前 16 位 `e80bc1e44084589d`，含上游生成文本，不入库），
+  用与评测相同的编译选项编译一次，运行 50 次：20 次通过（退出码 0），30 次断言失败（退出码 1），无超时。
+  脚本 `scripts/bench/repeat_run.py`，原始输出 `results/ext/kimi32_repeat.txt`。

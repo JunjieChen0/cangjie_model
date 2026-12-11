@@ -5,6 +5,8 @@
       把 56 个 HumanEval 格子转成 cjb_pub_ext_<设置>_<模型>_HE.jsonl（id 为整数，与基准一致；generated_code），并写 ext_tags.txt。
   （评测机）bash eval_pub1a.sh $(cat ext_tags.txt)
   python scripts/bench/analyze_ext.py report --src <CangjieBench>/Results --dir <dir> > results/analysis/ext.md
+  只用存档计数重算（不需要评分产出）：report --src ... --from-counts results/ext
+  敏感性（事后）：--exclude-task ext_t2c_syntax:32 在该设置的所有模型中去掉这道题（可重复）
 """
 import argparse
 import glob
@@ -66,29 +68,51 @@ def upstream_pass(c: dict) -> dict:
     return {str(r["id"]): str(r.get("passed")) == "True" for r in jl(rec)} if rec.exists() else {}
 
 
-def setting_report(name: str, group: list[dict], d: Path) -> tuple[int, int, int]:
+def load_counts(d: Path, tag: str) -> dict | None:
+    """从存档计数（pass_orig_ids / pass_strip_ids）重建逐题判定；未列出的题号为失败。"""
+    p = d / f"count_pub_{tag}.json"
+    if not p.exists():
+        return None
+    cnt = json.loads(p.read_text(encoding="utf-8"))
+    po, ps = set(cnt["pass_orig_ids"]), set(cnt["pass_strip_ids"])
+    ids = [str(i) for i in range(cnt["n"])]
+    return {"ro": {i: i in po for i in ids}, "rs": {i: i in ps for i in ids}, "cnt": cnt}
+
+
+def setting_report(name: str, group: list[dict], d: Path, from_counts: bool,
+                   exclude: dict[str, set[str]]) -> tuple[int, int, int]:
     models = []
     for c in group:
-        m = load_model(d, c["tag"], N)
+        m = load_counts(d, c["tag"]) if from_counts else load_model(d, c["tag"], N)
         if m is None:
             sys.exit(f"{c['tag']} 缺少评分产出")
         models.append(m)
+    drop = set().union(*[v for k, v in exclude.items() if group[0]["tag"].startswith(k + "_")] or [set()])
+    if drop:
+        for m in models:
+            m["ro"] = {i: v for i, v in m["ro"].items() if i not in drop}
+            m["rs"] = {i: v for i, v in m["rs"].items() if i not in drop}
     ko = [sum(m["ro"].values()) for m in models]
     ks = [sum(m["rs"].values()) for m in models]
     flips, ties = classify(ko, ks)
     npairs = len(models) * (len(models) - 1) // 2
     print(f"\n## {name}（{len(models)} 个模型，{npairs} 对）\n")
+    if drop:
+        print(f"（敏感性：所有模型去掉题号 {', '.join(sorted(drop, key=int))}）\n")
     print("| 模型 | M1 | 原样 | 剥离 | 恢复 | 反向 | 原样含入口冲突 | 上游判定一致 |\n|---|---|---|---|---|---|---|---|")
     for c, m in zip(group, models):
-        k = m["cnt"]
+        k, ro, rs = m["cnt"], m["ro"], m["rs"]
         up = upstream_pass(c)
-        agree = f"{sum(up[i] == m['ro'][i] for i in m['ro'])}/{N}" if up else "—"
-        print(f"| {c['model']} | {k['regex_hit']} | {k['pass_orig']} | {k['pass_strip']} | {k['recovered']} | "
-              f"{k['lost']} | {k['conflict']} | {agree} |")
+        agree = f"{sum(up[i] == ro[i] for i in ro)}/{len(ro)}" if up else "—"
+        rec = sum(rs[i] and not ro[i] for i in ro)
+        lost = sum(ro[i] and not rs[i] for i in ro)
+        print(f"| {c['model']} | {k['regex_hit']} | {sum(ro.values())} | {sum(rs.values())} | {rec} | "
+              f"{lost} | {k['conflict']} | {agree} |")
     print(f"\n- 严格反转 F = {len(flips)}/{npairs}；并列变化 T = {len(ties)}/{npairs}；Kendall τ-b = {tau_b(ko, ks):.3f}")
     for i, j in flips:
+        ri, rj = (sum(m["rs"][x] and not m["ro"][x] for x in m["ro"]) for m in (models[i], models[j]))
         print(f"  - 反转：{group[i]['model']} vs {group[j]['model']}：原样 {ko[i]}:{ko[j]}，剥离 {ks[i]}:{ks[j]}；"
-              f"恢复 {models[i]['cnt']['recovered']} / {models[j]['cnt']['recovered']}")
+              f"恢复 {ri} / {rj}")
     ids = sorted(models[0]["ro"], key=lambda s: (len(s), s))
     fs, ts = sync_boot(models, ids)
     print(f"- 按题同步重采样（{B} 次，种子 2026）：F 均值 {sum(fs) / B:.2f}，95% 区间 [{q(fs, 0.025)}, {q(fs, 0.975)}]，"
@@ -97,7 +121,9 @@ def setting_report(name: str, group: list[dict], d: Path) -> tuple[int, int, int
 
 
 def cmd_report(a) -> int:
-    cs, d = cells(Path(a.src)), Path(a.dir)
+    if (a.dir is None) == (a.from_counts is None):
+        sys.exit("--dir 与 --from-counts 二选一")
+    cs, d = cells(Path(a.src)), Path(a.dir or a.from_counts)
     settings: dict[str, list[dict]] = {}
     for c in cs:
         settings.setdefault(c["setting"], []).append(c)
@@ -105,9 +131,13 @@ def cmd_report(a) -> int:
     print("由 `scripts/bench/analyze_ext.py` 生成，口径见 `EXT_PLAN.md`（统计前写定）。上游提交 "
           "`68ed8f1cd96d5139a10de8da55561dcf7fd82dc3`；在本仓库统一环境重评原样与剥离两种口径，"
           "不调用任何模型。「上游判定一致」为本环境原样判定与上游 `passed` 相同的题数。")
+    exclude: dict[str, set[str]] = {}
+    for e in a.exclude_task:
+        k, _, i = e.partition(":")
+        exclude.setdefault(k, set()).add(i)
     summary = []
     for name, group in settings.items():
-        f, t, m1 = setting_report(name, group, d)
+        f, t, m1 = setting_report(name, group, d, a.from_counts is not None, exclude)
         summary.append((name, len(group), f, t, m1))
     print("\n## 汇总\n\n| 设置 | 模型数 | F | T | M1 合计 |\n|---|---|---|---|---|")
     for name, k, f, t, m1 in summary:
@@ -125,7 +155,10 @@ def main() -> int:
     p.add_argument("--out", required=True)
     p = sub.add_parser("report")
     p.add_argument("--src", required=True)
-    p.add_argument("--dir", required=True)
+    p.add_argument("--dir", help="含 cjb_pub_/res_pub_/count_pub_ 的评分目录")
+    p.add_argument("--from-counts", help="只用存档计数重算，如 results/ext")
+    p.add_argument("--exclude-task", action="append", default=[], metavar="TAGPREFIX:ID",
+                   help="敏感性分析：在该设置的所有模型中去掉这道题，如 ext_t2c_syntax:32")
     a = ap.parse_args()
     return {"convert": cmd_convert, "report": cmd_report}[a.cmd](a)
 

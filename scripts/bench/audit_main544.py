@@ -10,6 +10,8 @@
   3) 本地  python scripts/bench/audit_main544.py classify --items audit_items.jsonl --diag audit_diag.jsonl \
            [--dump audit_rows.jsonl] > results/analysis/audit_main544.md
        按 E1–E8 分类，并列出需要人工复核的样本（全部恢复样本、E6 候选、E8）。
+  4) 人工复核的清单、屏蔽材料与一致性统计见 scripts/bench/review.py。
+  Fn 与公开归档：prep 加 --source fn --dir results/fn，或 --source ext --dir <公开归档评分目录>，API 模型用：--source pub1a --dir results/pub1a。其余步骤相同。
 
 E 分类（对剥离后的程序）：E1 冲突解除且通过；E2 仍有重复入口或其他重复声明；E3 类型错误；E4 未定义符号或 API 错误；
 E5 原样中已存在的其他语法错误；E6 剥离后新出现的语法错误（候选误删）；E7 能编译但测试失败或超时；E8 无法可靠归类；
@@ -76,18 +78,36 @@ def removed_part(code: str, stripped: str) -> str:
     return code[k:k + len(code) - len(stripped)]
 
 
+def sources(a) -> list[tuple[str, Path, Path, Path]]:
+    """(标签, 生成文件, 原样判定, 剥离判定)。archive：26 个存档标签；fn / ext：--dir 下 eval_pub1a.sh 的产出。"""
+    if a.source == "archive":
+        out = []
+        for g in sorted(glob.glob(str(REPO / "results/cangjiebench/cjb_*_HE.jsonl"))):
+            tag = Path(g).name[len("cjb_"):-len("_HE.jsonl")]
+            if not tag.startswith(("ref", "test")):
+                out.append((tag, Path(g), REPO / f"results/cangjiebench/cjbres_{tag}_HE.jsonl",
+                            REPO / f"results/stripped/cjbres_stripped_{tag}_HE.jsonl"))
+        return out
+    d = Path(a.dir)
+    out = []
+    for g in sorted(d.glob(f"cjb_pub_{'' if a.source == 'pub1a' else a.source}*_HE.jsonl")):
+        tag = g.name[len("cjb_pub_"):-len("_HE.jsonl")]
+        if not tag.endswith("_strip"):
+            out.append((tag, g, d / f"res_pub_{tag}_HE.jsonl", d / f"res_pub_{tag}_strip_HE.jsonl"))
+    return out
+
+
 def cmd_prep(a) -> int:
     sys.path.insert(0, str(HERE))
     from strip_main_eval import strip_main
+    if a.source != "archive" and not a.dir:
+        sys.exit("--source fn/ext 需要 --dir")
     bench = {str(x["id"]): x for x in jl(REPO / "results/benchmark/HumanEval_Cangjie.jsonl")}
     n = 0
     with open(a.out, "w", encoding="utf-8", newline="\n") as fo:
-        for g in sorted(glob.glob(str(REPO / "results/cangjiebench/cjb_*_HE.jsonl"))):
-            tag = Path(g).name[len("cjb_"):-len("_HE.jsonl")]
-            if tag.startswith(("ref", "test")):
-                continue
-            raw = {str(x["id"]): x["verdict"] for x in jl(REPO / f"results/cangjiebench/cjbres_{tag}_HE.jsonl")}
-            st = {str(x["id"]): x["verdict"] for x in jl(REPO / f"results/stripped/cjbres_stripped_{tag}_HE.jsonl")}
+        for tag, g, rp, sp in sources(a):
+            raw = {str(x["id"]): x["verdict"] for x in jl(rp)}
+            st = {str(x["id"]): x["verdict"] for x in jl(sp)}
             for x in jl(g):
                 code = x.get("generated_code") or ""
                 if not MAIN.search(code):
@@ -245,6 +265,9 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prep")
     p.add_argument("--out", required=True)
+    p.add_argument("--source", choices=("archive", "fn", "ext", "pub1a"), default="archive",
+                   help="archive：原 26 个存档标签（默认）；fn / ext / pub1a：--dir 下的 Fn、公开归档或 API 模型评分产出")
+    p.add_argument("--dir")
     p = sub.add_parser("compile")
     for k in ("--items", "--bench", "--out", "--stdx-dir"):
         p.add_argument(k, required=True)

@@ -1,0 +1,53 @@
+{
+  "seed_tier2_and_order": 2026,
+  "seed_pilot": 2027,
+  "tier2_sample_per_set": 20,
+  "order_rule": "按 (样本集, 标签, 题号) 排序，random.Random(2026).shuffle 打乱，依次编号 R001 起",
+  "candidates": {
+    "archive/tier1": 147,
+    "ext/tier1": 107,
+    "ext/tier2": 95,
+    "fn/tier1": 6,
+    "fn/tier2": 89,
+    "pub1a/tier1": 1
+  },
+  "reviewed": {
+    "archive/tier1": 147,
+    "ext/tier1": 107,
+    "ext/tier2": 20,
+    "fn/tier1": 6,
+    "fn/tier2": 20,
+    "pub1a/tier1": 1
+  },
+  "total_candidates": 445,
+  "total_reviewed": 301,
+  "pilot_ids": [
+    "R022",
+    "R041",
+    "R095",
+    "R099",
+    "R154",
+    "R209",
+    "R211",
+    "R212",
+    "R223",
+    "R229"
+  ],
+  "sha256": {
+    "review_key.csv": "91ead659d5d059bfab58696b17c929537ac19408f1563d917ca6dcb0559763a0",
+    "reviewer_A.csv": "2401d18a047b03f643c6274b417a1c084d552a7657e3ae69dd7dbc4155b4ccf0",
+    "reviewer_B.csv": "2401d18a047b03f643c6274b417a1c084d552a7657e3ae69dd7dbc4155b4ccf0",
+    "pilot_A.csv": "92dfa8108bcc83a3ddbe88a3a63ebcbb574fc86548a69431756fe23b0874e5a9",
+    "pilot_B.csv": "92dfa8108bcc83a3ddbe88a3a63ebcbb574fc86548a69431756fe23b0874e5a9",
+    "packet/packet.md": "9bf6959bff2300ab8b9287e64d946289660d6f8af4988422828a3c85d387f712",
+    "packet/pilot.md": "9d365517bade2f76b5eae10f5e0370420078844b596803001604559aeae14ac4",
+    "input/archive/items": "42b538343839ef07e8625318a9d62d0bb973bfbe005520883c0d8c7b2b924f66",
+    "input/archive/diag": "5a8fd1a6863faeb104fd8c974d38d8290f8e10873cc676c2a732b4c072d8c647",
+    "input/fn/items": "0db40215a5cdde2a3fe1d601f842232bc74067389a64803b749f11218a1e4904",
+    "input/fn/diag": "520cd6a1c07577ed432a2a0cee044f76b7c0d2ba404411b9e342284ced3936ad",
+    "input/ext/items": "ab81ec6ab44f000b91944ee572279594625f66af706aec60fea4f80b2d4b3535",
+    "input/ext/diag": "441947011a6d5132716786a1c99c235e67f1ce74f6d3327c1bfb4c5a70a86b06",
+    "input/pub1a/items": "bfab198a45561c716eb8f364b3ef053005eb4e17625026b4117523d65c41d118",
+    "input/pub1a/diag": "f6081564cd12398b14b41b71f606c0b6b47fe7029e13a655426118e0bd83b68f"
+  }
+}
