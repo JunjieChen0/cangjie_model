@@ -62,11 +62,15 @@ export LD_LIBRARY_PATH=$STDX/dynamic/stdx:$CANGJIE_HOME/lib:$CANGJIE_HOME/runtim
 
 ## 不在仓库中的内容
 
-- LoRA adapter 权重（单个 161 MB，超过 GitHub 单文件上限）。哈希记录在 `results/analysis/fn_notes.md` 等执行记录中，可按需另行提供。
+- LoRA adapter 权重：不放在 Git 仓库中，归档在 Zenodo（见下文「公开访问」）。共 23 个，即 CPT 1 个、从基座训练的 SFT 2 个、Std SFT 10 个、Fn SFT 10 个，分装在三个 zip 中；`ADAPTERS.md` 给出每个 adapter 对应的实验条件和 SHA-256。
 - 仓颉 SDK 与 stdx 二进制（见上）。
 - 上游 CangjieBench 的生成文本与标签：按上游提交号获取，本仓库只存派生统计与通过题号。
 - 新的 API 生成需要各提供方的访问权限；论文结果只用存档输出。
 
 ## 公开访问
 
-**待作者补充**：公开仓库地址与固定版本的归档 DOI（如 Zenodo），或投稿用的匿名复现链接。论文 Data and code availability 一节应引用最终冻结的提交号。
+- 代码与数据仓库：<https://github.com/JunjieChen0/cangjie_model>
+- 固定版本归档（仓库快照与 LoRA 权重）：Zenodo，DOI [10.5281/zenodo.25087236](https://doi.org/10.5281/zenodo.25087236)（DOI 已预留，记录发布后生效）
+- 许可证：代码采用 MIT（`LICENSE`），数据、结果与权重采用 CC BY 4.0（`LICENSE-DATA.md`）
+
+论文 Data and code availability 一节应引用最终冻结的提交号。

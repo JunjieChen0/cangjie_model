@@ -125,6 +125,8 @@
 
 ### 3.1 需要作者决定的三件事
 
+**已定（2026-12-11）**：GitHub 公开仓库 https://github.com/JunjieChen0/cangjie_model；Zenodo 一条记录，含仓库快照和 23 个 adapter，DOI 10.5281/zenodo.25087236（已预留，记录发布后生效）；许可证为代码 MIT，数据与权重 CC BY 4.0。下面三项保留作记录。
+
 1. **公开仓库地址**：GitHub 公开仓库，或者在双盲投稿时用匿名链接（JSS 默认单盲，请以投稿系统的设置为准）。
 2. **固定版本归档**：用 Zenodo 关联 GitHub，对最终提交打一个 release，拿到 DOI。
 3. **LoRA 权重**：在两种做法中选一种。
@@ -133,7 +135,7 @@
 
 ### 3.2 建议的段落（定稿时替换方括号里的内容）
 
-> The experiment repository is available at [URL] and archived at [Zenodo DOI] (revision [最终提交号]). It contains benchmark and training-data records, archived generations and verdicts, analysis scripts, the review protocol, both independent annotation files, the consensus labels, and SHA-256 checksums. All reported statistics can be recomputed from archived records with Python alone; re-execution requires the Cangjie SDK 1.0.6 and stdx 1.0.0.1, available from the official distribution channels. The public-archive analyses additionally require the upstream CangjieBench archive at revision 68ed8f1. [选 A：The CPT and SFT LoRA adapters are available at [URL/DOI].] [选 B：The LoRA adapters are not distributed; regenerating outputs therefore requires retraining from the released data and configuration, whereas all scoring and statistics can be reproduced from the archived generations.]
+> The experiment repository is available at https://github.com/JunjieChen0/cangjie_model and archived at https://doi.org/10.5281/zenodo.25087236 (revision [最终提交号]). It contains benchmark and training-data records, archived generations and verdicts, analysis scripts, the review protocol, both independent annotation files, the consensus labels, and SHA-256 checksums. All reported statistics can be recomputed from archived records with Python alone; re-execution requires the Cangjie SDK 1.0.6 and stdx 1.0.0.1, available from the official distribution channels. The public-archive analyses additionally require the upstream CangjieBench archive at revision 68ed8f1. The same archive contains all 23 LoRA adapters (the CPT adapter and every SFT adapter used in the paper), so archived generations can also be regenerated without retraining.
 
 - 原稿中「The LoRA adapters exceed GitHub's per-file limit and are outside the repository snapshot」这句要删掉，改为上面 A 或 B 的写法。
 
