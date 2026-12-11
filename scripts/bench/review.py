@@ -47,7 +47,9 @@ TIER1 = {
     "pub1a": re.compile(r".*"),
 }
 ANN_COLS = ["review_id", "item_type", "deletion", "mechanism", "e6_origin", "final_cat", "minutes", "notes"]
-LEVELS = {"deletion": ["Y", "N", "?"], "mechanism": ["entry_only", "entry_plus", "other", "uncertain"]}
+LEVELS = {"deletion": ["Y", "N", "?"], "mechanism": ["entry_only", "entry_plus", "other", "uncertain"],
+          "e6_origin": ["introduced", "pre_existing_revealed", "unknown"],
+          "final_cat": ["E3", "E4", "E5", "E7", "unclassifiable"]}
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -236,6 +238,8 @@ def cmd_stats(a) -> int:
             if rows:
                 agreement(rows, A, B, "deletion", f"{name} / Tier {t}")
                 agreement([r for r in rows if r["item_type"] == "recovered"], A, B, "mechanism", f"{name} / Tier {t}")
+                agreement([r for r in rows if r["item_type"] == "E6"], A, B, "e6_origin", f"{name} / Tier {t}")
+                agreement([r for r in rows if r["item_type"] in ("E6", "E8")], A, B, "final_cat", f"{name} / Tier {t}")
     if a.consensus and Path(a.consensus).exists():
         C = read_ann(Path(a.consensus))
         print("\n## 共识标签与升级判断（PROTOCOL.md §4）\n")
