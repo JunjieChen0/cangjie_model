@@ -1,11 +1,11 @@
 ﻿review_id,item_type,deletion,mechanism,e6_origin,final_cat,minutes,notes
-R022,E8,,,,,,
-R041,recovered,,,,,,
-R095,recovered,,,,,,
-R099,recovered,,,,,,
-R154,E6,,,,,,
-R209,recovered,,,,,,
-R211,E8,,,,,,
-R212,recovered,,,,,,
-R223,E8,,,,,,
-R229,recovered,,,,,,
+R022,E8,Y,,,E3,6,剥离仅删 16–20 行 main() 及其函数体；剥离后仍有两条 cannot assign to immutable value（形参 a、b 被赋值），属类型错误而非无法可靠归类。
+R041,recovered,Y,entry_only,,,4,剥离仅剩 unused import 警告；若规程把编译警告计为「其他问题」则应记 entry_plus——该边界未定义，定义不清。
+R095,recovered,Y,entry_only,,,5,
+R099,recovered,Y,entry_only,,,5,
+R154,E6,N,,introduced,unclassifiable,12,剥离在含 lambda 的 main 体上花括号配对提前闭合，删到第 18 行中部、顶层留下右括号，19–25 行残留为顶层语句：删多且留残片。剥离后两条错误在原有诊断中无对应项，故记 introduced；但原样 main 内三个右花括号本就不配平（原样报 unclosed delimiter）是截断根因，两标签不互斥，定义不清。final_cat 只能 unclassifiable：失败完全由误删造成，不属 E3/E4/E5/E7。另驱动调用 monotonic 少传 compareFunc（定义 2 参），剥离正确时也可能归 E4。
+R209,recovered,Y,entry_only,,,4,同 R041 口径：仅剩 unused import 警告，按非缺陷处理。
+R211,E8,Y,,,E3,6,删的是完整 func main()（15–20 行）；剥离后暴露 cannot assign to immutable value（形参 x 被 /= 修改），属类型错误。
+R212,recovered,Y,entry_only,,,5,
+R223,E8,Y,,,E3,7,剥离后剩分支类型不匹配与复合赋值类型不符，均属类型错误。另驱动用单引号多字符字面量，Cangjie 中为 Rune，驱动本身不合法，候选修好也过不了——建议单列驱动缺陷。
+R229,recovered,Y,entry_only,,,4,
