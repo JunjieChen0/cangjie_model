@@ -1,0 +1,29 @@
+{
+ "gen": "cjb_pub_ext_c2c_direct_ERNIE-4.5-300B-A47B_HE.jsonl",
+ "n": 164,
+ "pass_orig": 7,
+ "pass_strip": 7,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "41",
+  "45",
+  "53",
+  "76",
+  "138",
+  "157",
+  "159"
+ ],
+ "pass_strip_ids": [
+  "41",
+  "45",
+  "53",
+  "76",
+  "138",
+  "157",
+  "159"
+ ]
+}

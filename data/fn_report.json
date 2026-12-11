@@ -1,0 +1,35 @@
+{
+  "name": "runTask",
+  "old_req": "要求：代码必须包含 main 函数，能够被 cjc 编译并运行。",
+  "new_req": "要求：不要编写 main 函数；把程序入口逻辑写在 func runTask() 中，测试代码会提供 main 并调用 runTask()。代码必须能够被 cjc 编译并运行。",
+  "files": {
+    "ab_a_fn/sft_train": {
+      "rows": 4032,
+      "src_sha256": "411997897c6d9b6d4dda47846cc0c5e38561903f626017280946446baadb67e5",
+      "out_sha256": "63709fc57cf4beeb65cc719b5aa3e77e5926601d8ecdc072c35fcc0f10010204",
+      "out_chars_delta": 32256,
+      "instr_chars_delta": 225792
+    },
+    "ab_a_fn/sft_eval": {
+      "rows": 82,
+      "src_sha256": "d54833fc32a7bed8f90b1e4d458b6af550ec9afeee0f58e6f12894125b4004de",
+      "out_sha256": "65e0336342542175fc7cef30eb6ad7fdf2fb1eaa8d0a6c134707a1d1946c58b0",
+      "out_chars_delta": 656,
+      "instr_chars_delta": 4592
+    },
+    "ab_b_fn/sft_train": {
+      "rows": 4037,
+      "src_sha256": "dc3bbc2dcd658e439713d31d0f55ce83e01ff6a88f0bb3e6d17d8e7aa0741bd1",
+      "out_sha256": "b719546953274685cf430954fc0b49a16fd267fbbd70dc54404f51706d8bcfe4",
+      "out_chars_delta": 32296,
+      "instr_chars_delta": 226072
+    },
+    "ab_b_fn/sft_eval": {
+      "rows": 82,
+      "src_sha256": "029da82762c57c19f14b686bd5ddf44a575f23f4ad53975183d68e20a8c93259",
+      "out_sha256": "35352e113a36a8cb67e78fb0faa5d33e5626207db267317fdfdd96d334f717b4",
+      "out_chars_delta": 656,
+      "instr_chars_delta": 4592
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "gen": "cjb_pub_ext_c2c_direct_DeepSeek-V3_HE.jsonl",
+ "n": 164,
+ "pass_orig": 4,
+ "pass_strip": 4,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "38",
+  "41",
+  "45",
+  "53"
+ ],
+ "pass_strip_ids": [
+  "38",
+  "41",
+  "45",
+  "53"
+ ]
+}

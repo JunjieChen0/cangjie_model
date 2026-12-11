@@ -1,0 +1,39 @@
+{
+ "gen": "cjb_pub_ext_c2c_direct_Qwen3-Coder-480B-A35B-Instruct_HE.jsonl",
+ "n": 164,
+ "pass_orig": 12,
+ "pass_strip": 12,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "32",
+  "38",
+  "41",
+  "45",
+  "53",
+  "55",
+  "76",
+  "115",
+  "123",
+  "138",
+  "157",
+  "159"
+ ],
+ "pass_strip_ids": [
+  "32",
+  "38",
+  "41",
+  "45",
+  "53",
+  "55",
+  "76",
+  "115",
+  "123",
+  "138",
+  "157",
+  "159"
+ ]
+}

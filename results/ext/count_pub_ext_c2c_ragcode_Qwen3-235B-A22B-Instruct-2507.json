@@ -1,0 +1,39 @@
+{
+ "gen": "cjb_pub_ext_c2c_ragcode_Qwen3-235B-A22B-Instruct-2507_HE.jsonl",
+ "n": 164,
+ "pass_orig": 12,
+ "pass_strip": 12,
+ "regex_hit": 0,
+ "stripped": 0,
+ "conflict": 0,
+ "recovered": 0,
+ "lost": 0,
+ "pass_orig_ids": [
+  "17",
+  "38",
+  "41",
+  "45",
+  "53",
+  "55",
+  "57",
+  "60",
+  "76",
+  "85",
+  "147",
+  "159"
+ ],
+ "pass_strip_ids": [
+  "17",
+  "38",
+  "41",
+  "45",
+  "53",
+  "55",
+  "57",
+  "60",
+  "76",
+  "85",
+  "147",
+  "159"
+ ]
+}
