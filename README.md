@@ -135,9 +135,9 @@ python scripts/bench/strip_main_eval.py --tags cpt ab_b_cpt --stdx-dir <stdx 目
 ## 产物与完整性
 
 - `results/` 下为评测原始产物；`MANIFEST.sha256` 记录全部入库文件的 SHA-256。
-- LoRA 适配器（15 个，每个 162MB）**不入库**：单文件超过 GitHub 100MB 上限。
-  已归档到腾讯云 `cangjie-archive/runs/<条件>/final/adapter/`，并与本仓库文件名一一对应：
-  `cpt`、`sft_old`、`sftold_cpt`、`ab_a_base`、`ab_b_base`、`ab_a_cpt`、`ab_b_cpt`、`s7_a_cpt`、`s7_b_cpt`，以及新增种子 `sd{1,2,3}_{a,b}_cpt`。
+- LoRA 适配器不入库，论文所用的 23 个已在 Zenodo 公开（DOI [10.5281/zenodo.25087236](https://doi.org/10.5281/zenodo.25087236)），每个适配器一个 zip，文件名与本仓库的条件名一一对应：
+  `cpt`、`ab_a_base`、`ab_b_base`；Std 的 `{ab,s7,sd1,sd2,sd3}_{a,b}_cpt`；Fn 的 `fn{42,7,1,2,3}_{a,b}_cpt`。
+  同一记录中的 `ADAPTERS.md` 给出每个适配器的实验条件与权重 SHA-256。早期条件 `sft_old`、`sftold_cpt` 论文未使用，未公开。
 
 ## 已知问题
 
