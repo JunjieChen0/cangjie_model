@@ -1,6 +1,6 @@
 # 复现说明
 
-论文中的表格分两级复现。表号按投稿稿件（Table S1、S2 在补充材料中）。第 0 级只用仓库内的存档记录，不需要仓颉 SDK、GPU 或任何 API；第 1 级重新编译、运行候选代码，需要下面记录的 SDK 环境。
+论文中的表格分两级复现。表号按当前论文稿，S 开头的表在补充材料中。第 0 级只用仓库内的存档记录，不需要仓颉 SDK、GPU 或任何 API；第 1 级重新编译、运行候选代码，需要下面记录的 SDK 环境。
 所有文件的 SHA-256 见 `MANIFEST.sha256`（`sha256sum -c MANIFEST.sha256` 校验）。
 
 ## 第 0 级：从存档记录复算（Python 3.10+，numpy、scipy）
@@ -10,17 +10,18 @@
 
 | 论文内容 | 命令 | 对照文件 |
 |---|---|---|
-| RQ2/RQ3 五种子 A/B、Table S1 | `python scripts/bench/seed_replication.py` | `seed_replication.md` |
-| D_s、MAE、跨种子区间、Holm、M3-sym（Table 6、S2） | `python scripts/bench/seed_stats_extra.py` | `seed_stats_extra.md` |
-| Fn 对照（Table 5 等） | `python scripts/bench/analyze_fn.py --dir results/fn` | `fn.md` |
+| RQ2/RQ3 五种子 A/B（Table 6、8、S1） | `python scripts/bench/seed_replication.py` | `seed_replication.md` |
+| D_s、MAE、跨种子区间、Holm、M3-sym（Table 5、S2） | `python scripts/bench/seed_stats_extra.py` | `seed_stats_extra.md` |
+| A/B 排名反转的事后参照（Table S11） | `python scripts/bench/reversal_reference.py` | `reversal_reference.md` |
+| Fn 对照（Table 4、S5） | `python scripts/bench/analyze_fn.py --dir results/fn` | `fn.md` |
 | Fn 逐种子表、Fn−Std 区间、Std/Fn 的 MAE 对比（事后） | `python scripts/bench/fn_stats_extra.py --dir results/fn` | `fn_stats_extra.md` |
-| API 模型（Table 11） | `python scripts/bench/analyze_pub1a.py --dir results/pub1a` | `pub1a.md` |
-| 544 匹配样本审计（Table B.1） | `python scripts/bench/audit_main544.py classify --items results/audit_main544/audit_items.jsonl --diag results/audit_main544/audit_diag.jsonl` | `audit_main544.md` |
+| API 模型（Table 9） | `python scripts/bench/analyze_pub1a.py --dir results/pub1a` | `pub1a.md` |
+| 544 匹配样本审计（Table S7） | `python scripts/bench/audit_main544.py classify --items results/audit_main544/audit_items.jsonl --diag results/audit_main544/audit_diag.jsonl` | `audit_main544.md` |
 | Fn 匹配样本审计 | `python scripts/bench/audit_main544.py classify --items results/audit_fn/audit_items.jsonl --diag results/audit_fn/audit_diag.jsonl` | `audit_fn.md` |
 | API 模型匹配样本审计 | `python scripts/bench/audit_main544.py classify --items results/audit_pub1a/audit_items.jsonl --diag results/audit_pub1a/audit_diag.jsonl` | `audit_pub1a.md` |
 | M1 漏检检查（3,720 条未匹配输出） | `python scripts/bench/miss_check.py` | `miss_check.md` |
 | 人工审核一致性（审核完成后） | `python scripts/bench/review.py stats [--consensus results/audit_review/consensus.csv]` | 规程见 `results/audit_review/PROTOCOL.md` |
-| 公开归档重评（Table 12、C.1） | 见下 | `ext.md` |
+| 公开归档重评（Table 10、S9） | 见下 | `ext.md` |
 
 公开归档需要上游 CangjieBench 仓库在提交 `68ed8f1cd96d5139a10de8da55561dcf7fd82dc3` 的检出（下称 `$UPSTREAM`），
 脚本只读取其中的格子列表与上游 `passed` 标签；本仓库的逐题判定在 `results/ext/count_pub_ext_*.json`（`pass_orig_ids`、`pass_strip_ids`）：
@@ -72,7 +73,7 @@ export LD_LIBRARY_PATH=$STDX/dynamic/stdx:$CANGJIE_HOME/lib:$CANGJIE_HOME/runtim
 ## 公开访问
 
 - 代码与数据仓库：<https://github.com/JunjieChen0/cangjie_model>
-- 固定版本归档（仓库快照与 LoRA 权重）：Zenodo，DOI [10.5281/zenodo.25087236](https://doi.org/10.5281/zenodo.25087236)，记录已发布（快照对应提交 `e69a1ba`）
+- 固定版本归档（仓库快照与 LoRA 权重）：Zenodo，DOI [10.5281/zenodo.25525273](https://doi.org/10.5281/zenodo.25525273)（快照对应标签 `v1.1`）
 - 许可证：代码采用 MIT（`LICENSE`），数据、结果与权重采用 CC BY 4.0（`LICENSE-DATA.md`）
 
-论文 Data and code availability 一节应引用最终冻结的提交号。
+论文 Data and code availability 一节引用的提交号即标签 `v1.1` 所指的提交（`git rev-parse v1.1^{commit}`）。
